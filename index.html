@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hari Typing Guru - Wings IT Soft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for crisp UI, Classic Serif for Paragraphs, Devanagari for Hindi, and Orbitron for Digital Timer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700&family=Orbitron:wght@700;800&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon-primary: #A63333;
+      --maroon-dark: #8A2424;
+      --maroon-light: #B84242;
+      --panel-pink: #F4E2E2;
+      --panel-border: #D5B8B8;
+      --card-bg: #F6F6F6;
+      --card-border: #CFCFCF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', Tahoma, Arial, sans-serif;
+      background-color: #465359;
+      background-image: radial-gradient(circle at 20% 20%, #56656c 0%, #384348 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* Classic Desktop Window Frame */
+    .app-window {
+      width: 100%;
+      max-width: 1040px;
+      min-height: 670px;
+      background: #FFFFFF;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 0 0 1px #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: max-width 0.25s ease, min-height 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Full Screen Mode (fills edge-to-edge on PC & Mobile) */
+    body.is-fullscreen {
+      padding: 0 !important;
+      align-items: stretch !important;
+      justify-content: stretch !important;
+    }
+
+    body.is-fullscreen .app-window {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      min-height: 100vh !important;
+      height: 100vh !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* Compact / Chota Screen Mode */
+    body.is-compact .app-window {
+      max-width: 860px;
+      min-height: 600px;
+      margin: 14px auto;
+    }
+
+    @media (max-width: 768px) {
+      .app-window {
+        min-height: 100vh;
+        box-shadow: none;
+      }
+      body.is-compact .app-window {
+        max-width: 96vw;
+        min-height: 86vh;
+        margin: 10px auto;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      }
+    }
+
+    /* Signature Top Maroon Header with Curved White Cutout */
+    .classic-header {
+      background: linear-gradient(180deg, #B53B3B 0%, #9E2B2B 100%);
+      position: relative;
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 18px 0 0;
+      z-index: 20;
+    }
+
+    .header-left-cutout {
+      background: #FFFFFF;
+      width: 54%;
+      min-width: 270px;
+      max-width: 530px;
+      height: 44px;
+      border-bottom-right-radius: 36px;
+      padding: 6px 24px 6px 14px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.06);
+    }
+
+    /* Smooth concave curve illusion on header bottom */
+    .header-sub-strip {
+      background: #FFFFFF;
+      min-height: 26px;
+      padding: 4px 18px;
+      border-bottom: 1px solid #EAEAEA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Classic Title Logo Shadow Effect (like "GS Typing Tutor" in green/red) */
+    .retro-3d-title {
+      font-family: 'Inter', 'Arial Black', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-shadow:
+        0 2px 0 #FFFFFF,
+        0 4px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Subtle 3D Keycap Watermarks on Home Screen */
+    .keycap-watermark {
+      position: absolute;
+      border: 2px solid #F1F1F1;
+      border-bottom-width: 8px;
+      border-right-width: 6px;
+      border-radius: 12px;
+      color: #F2F2F2;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      pointer-events: none;
+      transform: perspective(400px) rotateX(22deg) rotateZ(-14deg);
+    }
+
+    /* Menu Cards matching Screen 1 */
+    .menu-card-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .menu-card-row:hover {
+      transform: translateX(4px);
+    }
+
+    .menu-card-row:hover .menu-card-main {
+      background: #EFEFEF;
+      border-color: #A63333;
+    }
+
+    .menu-card-row:hover .menu-card-icon {
+      background: #FFF5F5;
+      border-color: #A63333;
+    }
+
+    .menu-card-main {
+      flex: 1;
+      background: linear-gradient(180deg, #FAFAFA 0%, #F1F1F1 100%);
+      border: 1px solid #CCCCCC;
+      padding: 9px 14px;
+      box-shadow: inset 0 1px 0 #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .menu-card-icon {
+      width: 64px;
+      background: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 #FFFFFF;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    /* Classic Bottom Bar matching Screen 1, 2, 3 */
+    .classic-footer {
+      margin-top: auto;
+      position: relative;
+      background: #FFFFFF;
+      padding-top: 6px;
+    }
+
+    .footer-maroon-bar {
+      background: linear-gradient(180deg, #B23838 0%, #962626 100%);
+      height: 22px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 16px;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #1F1F1F;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .footer-btn:hover {
+      background: #F4E8E8;
+    }
+
+    .footer-btn:active {
+      transform: scale(0.97);
+    }
+
+    .footer-icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid #DCDCDC;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Screen 2 & 3 Metrics Panel */
+    .metrics-panel {
+      background: #F3E1E1;
+      border: 1px solid #D5B8B8;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 1.4fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .metrics-panel {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .speed-bar-track {
+      width: 150px;
+      height: 15px;
+      background: #FFFFFF;
+      border: 1px solid #B58E8E;
+      padding: 1px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 480px) {
+      .speed-bar-track {
+        width: 105px;
+      }
+    }
+
+    .speed-bar-fill {
+      height: 100%;
+      background: linear-gradient(180deg, #B23A3A 0%, #8A2323 100%);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Red Digital 7-Segment LED Timer */
+    .digital-timer-box {
+      background: #B83535;
+      border: 2px solid #8E2222;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.35);
+      color: #FFFFFF;
+      font-family: 'Orbitron', monospace;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 6px 14px;
+      border-radius: 2px;
+      text-align: center;
+      min-width: 158px;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Screen 3 Paragraph Text Box */
+    .paragraph-reader-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E2E2;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.04);
+      padding: 18px 22px;
+      font-family: 'PT Serif', 'Noto Serif Devanagari', Georgia, serif;
+      font-size: 24px;
+      line-height: 1.85;
+      min-height: 230px;
+      max-height: 275px;
+      overflow-y: auto;
+      user-select: none;
+      position: relative;
+      word-break: break-word;
+    }
+
+    /* Exact Classic Paragraph Test Mode (Matching image_ba2aa7.png) */
+    .paragraph-reader-box.classic-test-reader {
+      font-family: Georgia, 'Times New Roman', 'PT Serif', 'Noto Serif Devanagari', serif;
+      font-size: 31px;
+      line-height: 1.78;
+      min-height: 310px;
+      max-height: 380px;
+      padding: 22px 26px;
+      border: 1px solid #E6E6E6;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    body.is-fullscreen .paragraph-reader-box.classic-test-reader {
+      min-height: 52vh;
+      max-height: 60vh;
+      font-size: 34px;
+    }
+
+    @media (max-width: 640px) {
+      .paragraph-reader-box {
+        font-size: 19px;
+        padding: 14px;
+        min-height: 190px;
+      }
+      .paragraph-reader-box.classic-test-reader {
+        font-size: 22px;
+        min-height: 230px;
+        padding: 14px 16px;
+      }
+    }
+
+    .hindi-font {
+      font-family: 'Noto Serif Devanagari', 'Mangal', sans-serif;
+    }
+
+    /* Character states matching Screen 3 (image_ba2aa7.png) */
+    .char-correct {
+      color: #B8B8B8;
+    }
+
+    .char-error {
+      color: #FF0000;
+      background-color: transparent;
+    }
+
+    /* Red vertical hollow rectangle for missed/incorrect space matching "This▯is a▯chanc..." */
+    .char-space-error {
+      display: inline-block;
+      border: 1.6px solid #FF0000;
+      background-color: transparent;
+      width: 9px;
+      height: 0.92em;
+      margin: 0 1px;
+      vertical-align: -0.1em;
+    }
+
+    .char-current {
+      position: relative;
+      color: #000000;
+      background-color: transparent;
+    }
+
+    /* Red downward pointer triangle directly under current character (Screen 3) */
+    .char-current::after {
+      content: '▼';
+      position: absolute;
+      left: 50%;
+      bottom: -14px;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: #FF0000;
+      line-height: 1;
+    }
+
+    .char-upcoming {
+      color: #000000;
+    }
+
+    /* Simulated Interactive Keyboard (Screen 2) */
+    .keyboard-hands-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2px 4px;
+    }
+
+    .hand-guide-box {
+      width: 96px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .hand-svg {
+      width: 92px;
+      height: auto;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+    }
+
+    .fingertip-dot {
+      fill: transparent;
+      stroke: transparent;
+      transition: all 0.14s ease;
+    }
+
+    .fingertip-dot.active-finger {
+      fill: #FF7A00;
+      stroke: #B22222;
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 6px rgba(255, 102, 0, 0.9));
+    }
+
+    .fingertip-dot.active-shift-finger {
+      fill: #FFB703;
+      stroke: #9E2B2B;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 5px rgba(255, 183, 3, 0.85));
+    }
+
+    @media (max-width: 768px) {
+      .keyboard-hands-stage {
+        gap: 4px;
+      }
+      .hand-guide-box {
+        width: 48px;
+      }
+      .hand-svg {
+        width: 46px;
+      }
+    }
+
+    .sim-keyboard {
+      background: #F9F6F6;
+      border: 1px solid #DFD4D4;
+      border-radius: 8px;
+      padding: 8px;
+      flex: 1;
+      max-width: 730px;
+      user-select: none;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .kb-key {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFEFEF 100%);
+      border: 1px solid #B5B5B5;
+      border-bottom-width: 3px;
+      border-radius: 5px;
+      height: 42px;
+      min-width: 40px;
+      flex: 1;
+      max-width: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #222;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.05s, background 0.1s;
+      padding: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .kb-key {
+        height: 36px;
+        min-width: 24px;
+        font-size: 10px;
+      }
+      .kb-row {
+        gap: 2px;
+      }
+    }
+
+    .kb-key.modifier {
+      background: linear-gradient(180deg, #EAE0E0 0%, #DDD0D0 100%);
+      max-width: none;
+      font-size: 11px;
+    }
+
+    .kb-key.space-key {
+      max-width: 260px;
+      flex: 5;
+    }
+
+    .kb-key.target-key {
+      background: linear-gradient(180deg, #FFE082 0%, #FFCA28 100%) !important;
+      border-color: #B23838 !important;
+      color: #7A1414 !important;
+      box-shadow: 0 0 8px rgba(178, 56, 56, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .kb-key.pressed-key {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      background: #A63333 !important;
+      color: #FFFFFF !important;
+    }
+
+    .kb-hindi-hint {
+      font-size: 11px;
+      color: #A63333;
+      font-family: 'Noto Serif Devanagari', sans-serif;
+      line-height: 1;
+    }
+
+    /* Game Canvas Floating Balloons */
+    .game-arena {
+      position: relative;
+      height: 330px;
+      background: linear-gradient(180deg, #FDF8F8 0%, #F2E4E4 100%);
+      border: 1px solid #D5B8B8;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .falling-bubble {
+      position: absolute;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #D94E4E, #8E1F1F);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      border: 2px solid #FFFFFF;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    /* Print styling for Know Improvement Report */
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .app-window {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#A52A2A" />
+  <link rel="icon" href="icon-192.png" />
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
+</head>
+<body>
+
+  <!-- Hidden Mobile Keyboard Trigger Input -->
+  <input
+    type="text"
+    id="mobileHiddenInput"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    aria-label="Typing input"
+    style="position: fixed; opacity: 0; top: -100px; left: -100px; width: 1px; height: 1px;"
+  />
+
+  <div class="app-window" id="appWindow">
+    <!-- TOP SIGNATURE MAROON HEADER -->
+    <header class="classic-header no-print">
+      <!-- Left White Cutout Box with Current User -->
+      <div class="header-left-cutout">
+        <div class="w-full bg-white border border-gray-300 px-2.5 py-1 flex items-center justify-between text-xs sm:text-sm">
+          <div class="flex items-center gap-1.5 truncate">
+            <span class="font-bold text-gray-800">Current user:</span>
+            <span id="displayUserName" class="font-bold text-[#9E2B2B] truncate">Hari</span>
+          </div>
+          <button
+            onclick="openUserModal()"
+            title="Change User Name"
+            class="text-[11px] bg-gray-100 hover:bg-red-50 text-gray-700 hover:text-[#9E2B2B] border border-gray-300 px-2 py-0.5 rounded font-semibold transition"
+          >
+            Edit
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Brand Area (Wings IT Soft) -->
+      <div class="flex items-center gap-2 sm:gap-3 text-white pr-1">
+        <!-- Full Screen / Chota Screen Toggle Button -->
+        <button
+          id="screenModeBtn"
+          onclick="toggleScreenSize()"
+          title="Switch between Full Screen and Compact (Chota) Screen"
+          class="flex items-center gap-1 bg-[#7D1E1E] hover:bg-white text-white hover:text-[#9E2B2B] border border-[#D46A6A] rounded-full px-2.5 py-1 text-[11px] sm:text-xs font-bold transition shadow-sm"
+        >
+          <svg id="iconExpandScreen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+          </svg>
+          <svg id="iconShrinkScreen" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>
+          </svg>
+          <span id="screenModeLabel">Full Screen</span>
+        </button>
+
+        <!-- Language Mode Quick Pill -->
+        <div class="hidden sm:flex items-center bg-[#7D1E1E] border border-[#D46A6A] rounded-full p-0.5 text-xs">
+          <button
+            id="langBtnEn"
+            onclick="setLanguage('en')"
+            class="px-2.5 py-1 rounded-full font-bold transition bg-white text-[#9E2B2B]"
+          >
+            English
+          </button>
+          <button
+            id="langBtnHi"
+            onclick="setLanguage('hi')"
+            class="px-2.5 py-1 rounded-full font-bold transition text-white hover:text-yellow-200"
+          >
+            हिंदी (Kruti Dev 010)
+          </button>
+        </div>
+
+        <div class="text-right leading-tight">
+          <div class="flex items-center justify-end gap-1.5">
+            <!-- Stylized Wing / Leaf SVG Logo matching reference -->
+            <svg width="26" height="24" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 28C16 18 8 11 2 9C9 13 13 19 15 28H18Z" fill="#FFFFFF"/>
+              <path d="M20 28C19 16 14 7 9 2C15 8 18 17 18 28H20Z" fill="#FFFFFF"/>
+              <path d="M22 28C23 18 28 10 34 6C28 12 24 19 21 28H22Z" fill="#FFFFFF"/>
+            </svg>
+            <span class="font-extrabold italic tracking-wide text-base sm:text-lg">Wings IT Soft</span>
+          </div>
+          <div class="text-[11px] text-red-100 font-medium">Learn PC With Hari</div>
+        </div>
+
+        <!-- Sound Toggle Button -->
+        <button
+          id="soundToggleBtn"
+          onclick="toggleSound()"
+          title="Toggle Keystroke Sound"
+          class="w-8 h-8 rounded-full bg-white text-[#9E2B2B] shadow flex items-center justify-center hover:scale-105 transition flex-shrink-0"
+        >
+          <svg id="soundIconOn" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg id="soundIconOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SUB-HEADER BREADCRUMB & MOBILE LANGUAGE SWITCH -->
+    <div class="header-sub-strip no-print">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-800">
+        <span id="subHeaderTitle">Welcome to Hari Typing Guru</span>
+        <span id="activeLangBadge" class="px-2 py-0.5 text-[11px] rounded bg-red-50 text-[#9E2B2B] border border-red-200">
+          Mode: English (QWERTY)
+        </span>
+      </div>
+
+      <!-- Mobile Language Switcher -->
+      <div class="flex sm:hidden items-center gap-1 text-xs">
+        <button
+          id="mobLangEn"
+          onclick="setLanguage('en')"
+          class="px-2 py-0.5 rounded font-bold bg-[#9E2B2B] text-white"
+        >
+          EN
+        </button>
+        <button
+          id="mobLangHi"
+          onclick="setLanguage('hi')"
+          class="px-2 py-0.5 rounded font-bold bg-gray-200 text-gray-800"
+        >
+          हिंदी (Kruti Dev 010)
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: MAIN MENU (Matching Screen 1)                     -->
+    <!-- ========================================================= -->
+    <main id="view-home" class="flex-1 relative px-4 sm:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-6">
+      <!-- Background Subtle 3D Keycaps Watermark -->
+      <div class="keycap-watermark hidden md:flex text-7xl w-32 h-32 bottom-10 right-20">A</div>
+      <div class="keycap-watermark hidden md:flex text-4xl w-20 h-20 bottom-40 right-60">K</div>
+      <div class="keycap-watermark hidden md:flex text-3xl w-16 h-16 top-28 right-24">क</div>
+
+      <!-- Left Stack of 5 Classic Menu Cards -->
+      <div class="w-full lg:w-[440px] flex flex-col gap-3 z-10">
+        <!-- Card 1: Learn to Type -->
+        <div class="menu-card-row" onclick="openLearnScreen()">
+          <div class="menu-card-main">
+            <div class="font-bold text-[15px] text-gray-900">Learn to Type</div>
+            <div class="text-xs text-gray-600 mt-0.5 leading-snug">
+              Complete course for learning touch typing: A–Z, 1–0, all symbols &amp; Kruti Dev 010.
+            </div>
+          </div>
+          <div class="menu-card-icon">
+            <!-- Stacked Books SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="26" width="32" height="9" rx="2" fill="#2B5B9E" stroke="#1A3A6B" stroke-width="1.5"/>
+              <rect x="11" y="28" width="26" height="4" fill="#FFFFFF"/>
+              <rect x="10" y="15" width="30" height="9" rx="2" fill="#D96B27" stroke="#8F3F0F" stroke-width="1.5"/>
+              <rect x="13" y="17" width="24" height="4" fill="#FFF3E6"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 2: Typing Test -->
+        <div class="menu-card-row" onclick="openTestScreen()">
+          <div class="menu-card-main">
+            <div class="font-bold text-[15px] text-gray-900">Typing Test</div>
+            <div class="text-xs text-gray-600 mt-0.5 leading-snug">
+              Take a timed paragraph typing test in English or Hindi (Kruti Dev 010) to measure WPM.
+            </div>
+          </div>
+          <div class="menu-card-icon">
+            <!-- Stopwatch & Notepad SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="14" y="8" width="24" height="28" rx="2" fill="#FFF8DC" stroke="#8C7A3E" stroke-width="1.5"/>
+              <line x1="18" y1="15" x2="33" y2="15" stroke="#9E2B2B" stroke-width="2"/>
+              <line x1="18" y1="21" x2="30" y2="21" stroke="#666" stroke-width="1.5"/>
+              <circle cx="16" cy="33" r="9" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+              <circle cx="16" cy="33" r="6.5" fill="#FFFFFF"/>
+              <path d="M16 29V33L19 35" stroke="#9E2B2B" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 3: Play Typing Game -->
+        <div class="menu-card-row" onclick="openGameScreen()">
+          <div class="menu-card-main">
+            <div class="font-bold text-[15px] text-gray-900">Play Typing Game</div>
+            <div class="text-xs text-gray-600 mt-0.5 leading-snug">
+              Improve your reflex &amp; accuracy with a fun falling letters and words arcade game.
+            </div>
+          </div>
+          <div class="menu-card-icon">
+            <!-- Arcade Bubbles SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="18" cy="27" r="10" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+              <text x="14" y="31" fill="#FFF" font-weight="bold" font-size="12">A</text>
+              <circle cx="32" cy="16" r="5" fill="#EF4444"/>
+              <circle cx="36" cy="26" r="4" fill="#10B981"/>
+              <circle cx="26" cy="11" r="3.5" fill="#3B82F6"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 4: Know Improvement -->
+        <div class="menu-card-row" onclick="openProgressScreen()">
+          <div class="menu-card-main">
+            <div class="font-bold text-[15px] text-gray-900">Know Improvement</div>
+            <div class="text-xs text-gray-600 mt-0.5 leading-snug">
+              See/Print your speed reports and logs, track your WPM and accuracy growth.
+            </div>
+          </div>
+          <div class="menu-card-icon">
+            <!-- Magnifying Glass & Chart SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="10" y="10" width="24" height="28" rx="2" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+              <path d="M14 30L20 23L25 26L30 17" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="29" cy="27" r="8" fill="#E0F2FE" fill-opacity="0.7" stroke="#0284C7" stroke-width="2"/>
+              <line x1="35" y1="33" x2="41" y2="39" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 5: Special Practice -->
+        <div class="menu-card-row" onclick="openSpecialPractice()">
+          <div class="menu-card-main">
+            <div class="font-bold text-[15px] text-gray-900">Special Practice</div>
+            <div class="text-xs text-gray-600 mt-0.5 leading-snug">
+              Customize your own drill with specific keys, numbers, symbols, or custom text.
+            </div>
+          </div>
+          <div class="menu-card-icon">
+            <!-- User & Monitor SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="18" y="10" width="20" height="15" rx="2" fill="#93C5FD" stroke="#1E40AF" stroke-width="1.5"/>
+              <rect x="24" y="25" width="8" height="4" fill="#64748B"/>
+              <circle cx="14" cy="22" r="5" fill="#22C55E" stroke="#15803D" stroke-width="1.5"/>
+              <path d="M7 36C7 31.5 10 29 14 29C18 29 21 31.5 21 36" fill="#22C55E" stroke="#15803D" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Hero Branding Area (Matching GS Typing Tutor green/red title layout) -->
+      <div class="flex-1 flex flex-col items-center justify-center text-center z-10 py-4">
+        <div class="retro-3d-title text-3xl sm:text-5xl select-none leading-tight">
+          <span class="text-[#2E8B2E]">Hari</span>
+          <span class="text-[#2E8B2E]"> Typ</span><span class="text-[#C82828]">i</span><span class="text-[#2E8B2E]">ng</span>
+          <span class="text-[#2E8B2E]"> Guru</span>
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-gray-500 mt-2 tracking-wide">
+          Ver 4.0 Pro • English QWERTY &amp; Hindi Kruti Dev 010 Edition
+        </div>
+
+        <!-- Quick Start Pills for Mobile & Desktop Convenience -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 max-w-md">
+          <button
+            onclick="startQuickLesson('home_row')"
+            class="px-3.5 py-2 rounded bg-[#F6F6F6] hover:bg-[#9E2B2B] text-gray-800 hover:text-white border border-gray-300 text-xs font-bold shadow-sm transition"
+          >
+            Start A–Z Course
+          </button>
+          <button
+            onclick="startQuickLesson('numbers')"
+            class="px-3.5 py-2 rounded bg-[#F6F6F6] hover:bg-[#9E2B2B] text-gray-800 hover:text-white border border-gray-300 text-xs font-bold shadow-sm transition"
+          >
+            Numbers (1–0)
+          </button>
+          <button
+            onclick="startQuickLesson('symbols')"
+            class="px-3.5 py-2 rounded bg-[#F6F6F6] hover:bg-[#9E2B2B] text-gray-800 hover:text-white border border-gray-300 text-xs font-bold shadow-sm transition"
+          >
+            All Symbols (!@#$)
+          </button>
+          <button
+            onclick="openTestScreen()"
+            class="px-3.5 py-2 rounded bg-[#9E2B2B] hover:bg-[#7E1F1F] text-white border border-[#7E1F1F] text-xs font-bold shadow-sm transition"
+          >
+            Paragraph Test (EN / हिंदी)
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2 & 3: TYPING PRACTICE & PARAGRAPH TEST WORKSPACE    -->
+    <!-- ========================================================= -->
+    <section id="view-typing" class="hidden flex-1 flex flex-col px-4 sm:px-7 py-3 gap-2.5">
+      <!-- Top Lesson / Paragraph Selector Strip (Compact in Classic Test Mode) -->
+      <div id="typingControlStrip" class="flex flex-wrap items-center justify-between gap-2 bg-[#FAF5F5] border border-[#E5D2D2] px-3 py-1.5 rounded">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="lessonSelect" class="text-xs font-bold text-[#9E2B2B] uppercase tracking-wider">
+            Select Text:
+          </label>
+          <select
+            id="lessonSelect"
+            onchange="onLessonChange(this.value)"
+            class="bg-white border border-gray-300 rounded px-2.5 py-1 text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:border-[#9E2B2B]"
+          ></select>
+
+          <select
+            id="durationSelect"
+            onchange="setTestDuration(parseInt(this.value, 10))"
+            class="bg-white border border-gray-300 rounded px-2 py-1 text-xs font-semibold text-gray-700"
+            title="Test Duration (Up to 30 Minutes)"
+          >
+            <option value="60">1 Min</option>
+            <option value="120">2 Min</option>
+            <option value="180">3 Min</option>
+            <option value="300" selected>5 Min</option>
+            <option value="600">10 Min</option>
+            <option value="900">15 Min</option>
+            <option value="1200">20 Min</option>
+            <option value="1800">30 Min</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Classic Paragraph View vs Keyboard View Toggle -->
+          <button
+            id="toggleClassicLayoutBtn"
+            onclick="toggleClassicParagraphLayout()"
+            class="px-2.5 py-1 rounded bg-[#9E2B2B] text-white text-xs font-bold shadow-sm hover:bg-[#7E1F1F]"
+            title="Switch between Classic Large Paragraph View and Visual Keyboard View"
+          >
+            Classic Paragraph View
+          </button>
+
+          <!-- Mobile Keyboard Activation Button -->
+          <button
+            onclick="focusMobileKeyboard()"
+            class="px-2.5 py-1 rounded bg-[#2E8B2E] hover:bg-[#236E23] text-white text-xs font-bold shadow-sm flex items-center gap-1"
+          >
+            <span>⌨ Type (Mobile/PC)</span>
+          </button>
+          <button
+            onclick="resetCurrentSession()"
+            class="px-2.5 py-1 rounded bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 text-xs font-bold"
+          >
+            Restart
+          </button>
+        </div>
+      </div>
+
+      <!-- Prompt Instruction Header (Hidden in Pure Classic Paragraph Test View to match Screen 3) -->
+      <div id="lessonPromptHeader" class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="exerciseHeading" class="text-base sm:text-lg font-extrabold text-[#9E2B2B]">
+            Basic Practice
+          </h2>
+          <p id="exerciseDescription" class="text-xs text-[#9E2B2B]">
+            Through this exercise, you will master the keys. Type the highlighted characters below.
+          </p>
+        </div>
+        <div id="startPromptHint" class="text-xs font-bold text-gray-500">
+          Start typing any key or press ENTER to begin...
+        </div>
+      </div>
+
+      <!-- Paragraph / Lesson Reader Display Box (Screen 2 & 3) -->
+      <div id="readerContainer" class="paragraph-reader-box" onclick="focusMobileKeyboard()">
+        <div id="textDisplayArea"></div>
+      </div>
+
+      <!-- Screen 2 & 3 Live Metrics Panel (Net Speed, Gross Speed, Current Speed, LED Timer, Accuracy, Hits) -->
+      <div class="metrics-panel">
+        <div class="flex flex-col gap-1.5 text-xs font-bold text-gray-800">
+          <div class="flex items-center justify-between sm:justify-start gap-2">
+            <span class="w-24">Net Speed :</span>
+            <span class="speed-bar-track"><span id="barNetSpeed" class="speed-bar-fill"></span></span>
+            <span id="valNetSpeed" class="w-16 text-[#9E2B2B]">0 WPM.</span>
+          </div>
+          <div class="flex items-center justify-between sm:justify-start gap-2">
+            <span class="w-24">Gross Speed:</span>
+            <span class="speed-bar-track"><span id="barGrossSpeed" class="speed-bar-fill"></span></span>
+            <span id="valGrossSpeed" class="w-16">0 WPM.</span>
+          </div>
+          <div class="flex items-center justify-between sm:justify-start gap-2">
+            <span class="w-24">Current Speed:</span>
+            <span class="speed-bar-track"><span id="barCurrentSpeed" class="speed-bar-fill"></span></span>
+            <span id="valCurrentSpeed" class="w-16">0 WPM.</span>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <div id="digitalTimer" class="digital-timer-box">00:05:00</div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 text-xs font-bold text-gray-800 sm:pl-4">
+          <div class="flex justify-between">
+            <span>Accuracy:</span>
+            <span id="valAccuracy" class="text-[#2E8B2E]">0.00 %</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Gross hits:</span>
+            <span id="valGrossHits">0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Error hits:</span>
+            <span id="valErrorHits" class="text-[#9E2B2B]">0 (0 err * 5)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2 STYLE INTERACTIVE SIMULATED KEYBOARD WITH LEFT & RIGHT HAND FINGER GUIDE -->
+      <div id="keyboardWrapper" class="w-full">
+        <div class="text-center mb-1">
+          <span id="fingerHintBadge" class="inline-block bg-[#FFF6EC] border border-[#F0C896] text-[#8A2424] text-[11px] sm:text-xs font-bold px-3 py-0.5 rounded-full shadow-sm">
+            Finger Guide: Place Left Fingers on A S D F &amp; Right Fingers on J K L ;
+          </span>
+        </div>
+
+        <div class="keyboard-hands-stage">
+          <!-- LEFT HAND ILLUSTRATED SVG GUIDE -->
+          <div class="hand-guide-box" title="Left Hand Finger Guide">
+            <svg class="hand-svg" viewBox="0 0 110 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Palm & 5 Fingers Silhouette (Left Hand - Thumb on Right) -->
+              <path d="M18 76 L13 42 C12 37 18 36 20 41 L27 66 L28 24 C28 18 35 18 36 24 L38 62 L44 17 C45 11 52 11 53 17 L52 61 L60 25 C61 19 68 20 68 26 L63 68 L79 53 C84 49 89 54 85 59 L69 83 C66 92 64 102 64 114 L26 114 C25 100 21 88 18 76 Z"
+                fill="url(#leftHandGrad)" stroke="#8F8F8F" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Subtle Knuckle & Palm Lines -->
+              <path d="M32 76 Q46 72 58 78" stroke="#B5B5B5" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M36 88 Q48 86 56 92" stroke="#C5C5C5" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- Fingertip Target Circles -->
+              <circle id="finger-L_PINKY" class="fingertip-dot" cx="16.5" cy="41" r="5.5"/>
+              <circle id="finger-L_RING" class="fingertip-dot" cx="32" cy="23" r="5.5"/>
+              <circle id="finger-L_MIDDLE" class="fingertip-dot" cx="48.5" cy="16" r="5.5"/>
+              <circle id="finger-L_INDEX" class="fingertip-dot" cx="64" cy="25" r="5.5"/>
+              <circle id="finger-L_THUMB" class="fingertip-dot" cx="81.5" cy="56" r="5.5"/>
+              <defs>
+                <linearGradient id="leftHandGrad" x1="15" y1="15" x2="85" y2="115" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#DFDFDF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="text-[10px] font-bold text-gray-500 mt-0.5">Left Hand</span>
+          </div>
+
+          <!-- CENTER INTERACTIVE QWERTY / KRUTI DEV KEYBOARD -->
+          <div class="sim-keyboard" id="simulatedKeyboard"></div>
+
+          <!-- RIGHT HAND ILLUSTRATED SVG GUIDE -->
+          <div class="hand-guide-box" title="Right Hand Finger Guide">
+            <svg class="hand-svg" viewBox="0 0 110 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Palm & 5 Fingers Silhouette (Right Hand - Thumb on Left) -->
+              <path d="M92 76 L97 42 C98 37 92 36 90 41 L83 66 L82 24 C82 18 75 18 74 24 L72 62 L66 17 C65 11 58 11 57 17 L58 61 L50 25 C49 19 42 20 42 26 L47 68 L31 53 C26 49 21 54 25 59 L41 83 C44 92 46 102 46 114 L84 114 C85 100 89 88 92 76 Z"
+                fill="url(#rightHandGrad)" stroke="#8F8F8F" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Subtle Knuckle & Palm Lines -->
+              <path d="M78 76 Q64 72 52 78" stroke="#B5B5B5" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M74 88 Q62 86 54 92" stroke="#C5C5C5" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- Fingertip Target Circles -->
+              <circle id="finger-R_THUMB" class="fingertip-dot" cx="28.5" cy="56" r="5.5"/>
+              <circle id="finger-R_INDEX" class="fingertip-dot" cx="46" cy="25" r="5.5"/>
+              <circle id="finger-R_MIDDLE" class="fingertip-dot" cx="61.5" cy="16" r="5.5"/>
+              <circle id="finger-R_RING" class="fingertip-dot" cx="78" cy="23" r="5.5"/>
+              <circle id="finger-R_PINKY" class="fingertip-dot" cx="93.5" cy="41" r="5.5"/>
+              <defs>
+                <linearGradient id="rightHandGrad" x1="95" y1="15" x2="25" y2="115" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#DFDFDF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="text-[10px] font-bold text-gray-500 mt-0.5">Right Hand</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: PLAY TYPING GAME (Arcade Bubble Pop)              -->
+    <!-- ========================================================= -->
+    <section id="view-game" class="hidden flex-1 flex flex-col px-4 sm:px-8 py-4 gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#9E2B2B]">Typing Bubble Arcade</h2>
+          <p class="text-xs text-gray-600">Type the falling letters or words before they hit the bottom!</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-[#F4E2E2] border border-[#D5B8B8] px-3 py-1 rounded text-xs font-bold">
+            Score: <span id="gameScore" class="text-[#9E2B2B] text-sm">0</span>
+          </div>
+          <div class="bg-[#F4E2E2] border border-[#D5B8B8] px-3 py-1 rounded text-xs font-bold">
+            Lives: <span id="gameLives" class="text-[#9E2B2B] text-sm">5</span>
+          </div>
+          <button
+            id="gameStartBtn"
+            onclick="startTypingGame()"
+            class="px-3.5 py-1.5 rounded bg-[#2E8B2E] hover:bg-[#236E23] text-white text-xs font-bold shadow"
+          >
+            Start Game
+          </button>
+        </div>
+      </div>
+
+      <div id="gameArena" class="game-arena" onclick="focusMobileKeyboard()">
+        <div id="gameOverlayMsg" class="absolute inset-0 flex flex-col items-center justify-center bg-white/80 text-center p-4">
+          <div class="text-xl font-extrabold text-[#9E2B2B] mb-1">Ready to Play?</div>
+          <p class="text-xs text-gray-600 max-w-sm mb-3">
+            Works in both English and Hindi (Kruti Dev 010). Press Start Game and type the falling characters!
+          </p>
+          <button
+            onclick="startTypingGame()"
+            class="px-5 py-2 rounded bg-[#9E2B2B] text-white font-bold text-sm shadow hover:bg-[#7E1F1F]"
+          >
+            Launch Game
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Keyboard Bar for Game -->
+      <div class="flex items-center justify-between bg-gray-100 border border-gray-300 px-3 py-2 rounded text-xs">
+        <span>Current Typed Buffer: <strong id="gameBufferDisplay" class="text-[#9E2B2B] text-sm ml-1">_</strong></span>
+        <button onclick="focusMobileKeyboard()" class="px-3 py-1 bg-[#9E2B2B] text-white rounded font-bold">
+          Open Mobile Keyboard
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 5: KNOW IMPROVEMENT (Progress Logs & Print Report)   -->
+    <!-- ========================================================= -->
+    <section id="view-progress" class="hidden flex-1 flex flex-col px-4 sm:px-8 py-4 gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#9E2B2B]">Know Improvement — Performance Report</h2>
+          <p class="text-xs text-gray-600">Detailed history of your Net WPM, Gross WPM, and Accuracy across sessions.</p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button
+            onclick="window.print()"
+            class="px-3 py-1.5 rounded bg-[#2E8B2E] text-white text-xs font-bold hover:bg-[#236E23]"
+          >
+            Print Report
+          </button>
+          <button
+            onclick="clearProgressHistory()"
+            class="px-3 py-1.5 rounded bg-red-100 text-[#9E2B2B] border border-red-300 text-xs font-bold hover:bg-red-200"
+          >
+            Clear Logs
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-[#F4E2E2] border border-[#D5B8B8] p-3 rounded text-center">
+          <div class="text-[11px] font-bold text-gray-600 uppercase">Best Net Speed</div>
+          <div id="statBestWpm" class="text-xl font-extrabold text-[#9E2B2B] mt-0.5">0 WPM</div>
+        </div>
+        <div class="bg-[#F4E2E2] border border-[#D5B8B8] p-3 rounded text-center">
+          <div class="text-[11px] font-bold text-gray-600 uppercase">Average Speed</div>
+          <div id="statAvgWpm" class="text-xl font-extrabold text-gray-800 mt-0.5">0 WPM</div>
+        </div>
+        <div class="bg-[#F4E2E2] border border-[#D5B8B8] p-3 rounded text-center">
+          <div class="text-[11px] font-bold text-gray-600 uppercase">Average Accuracy</div>
+          <div id="statAvgAcc" class="text-xl font-extrabold text-[#2E8B2E] mt-0.5">0.0%</div>
+        </div>
+        <div class="bg-[#F4E2E2] border border-[#D5B8B8] p-3 rounded text-center">
+          <div class="text-[11px] font-bold text-gray-600 uppercase">Tests Completed</div>
+          <div id="statTotalTests" class="text-xl font-extrabold text-gray-800 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="flex-1 overflow-auto border border-gray-300 rounded">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#9E2B2B] text-white">
+              <th class="p-2.5">Date &amp; Time</th>
+              <th class="p-2.5">User</th>
+              <th class="p-2.5">Exercise / Test</th>
+              <th class="p-2.5">Language</th>
+              <th class="p-2.5">Net WPM</th>
+              <th class="p-2.5">Gross WPM</th>
+              <th class="p-2.5">Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="progressTableBody" class="divide-y divide-gray-200 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 6: SPECIAL PRACTICE (Custom Keys & Custom Paragraph) -->
+    <!-- ========================================================= -->
+    <section id="view-special" class="hidden flex-1 flex flex-col px-4 sm:px-8 py-4 gap-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-[#9E2B2B]">Special Practice — Custom Drill Builder</h2>
+        <p class="text-xs text-gray-600">
+          Enter specific difficult characters (e.g. <code>q z x 1 9 @ # $</code> or Hindi keys) or paste your own custom paragraph to practice.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#F9F6F6] border border-gray-300 p-4 rounded flex flex-col gap-3">
+          <label class="text-xs font-bold text-gray-800">Option A: Generate Drill from Specific Keys</label>
+          <input
+            id="customKeysInput"
+            type="text"
+            placeholder="e.g. asdf jkl; 1234 !@#$"
+            class="border border-gray-300 rounded px-3 py-2 text-sm bg-white"
+          />
+          <button
+            onclick="launchCustomKeyDrill()"
+            class="px-4 py-2 rounded bg-[#9E2B2B] hover:bg-[#7E1F1F] text-white text-xs font-bold self-start"
+          >
+            Start Key Drill
+          </button>
+        </div>
+
+        <div class="bg-[#F9F6F6] border border-gray-300 p-4 rounded flex flex-col gap-3">
+          <label class="text-xs font-bold text-gray-800">Option B: Paste Custom Paragraph (English or Kruti Dev Hindi)</label>
+          <textarea
+            id="customParagraphInput"
+            rows="3"
+            placeholder="Paste or type any custom passage here..."
+            class="border border-gray-300 rounded px-3 py-2 text-sm bg-white"
+          ></textarea>
+          <button
+            onclick="launchCustomParagraphDrill()"
+            class="px-4 py-2 rounded bg-[#2E8B2E] hover:bg-[#236E23] text-white text-xs font-bold self-start"
+          >
+            Start Paragraph Practice
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CLASSIC BOTTOM NAVIGATION & MAROON FOOTER BAR             -->
+    <!-- ========================================================= -->
+    <footer class="classic-footer no-print">
+      <div class="px-4 sm:px-8 pb-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-6">
+          <!-- Back / Home / Stop Button (Matches Screen 1, 2 & 3) -->
+          <button onclick="handleFooterPrimaryBack()" class="footer-btn">
+            <span id="footerBackBadge" class="footer-icon-badge">
+              <svg id="iconBackArrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E8B2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 14L4 9l5-5"/>
+                <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
+              </svg>
+              <svg id="iconStopCross" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="#F97316">
+                <circle cx="12" cy="12" r="10" fill="#F97316"/>
+                <path d="M15 9l-6 6M9 9l6 6" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span id="footerBackLabel">Home</span>
+          </button>
+
+          <!-- Select a Lesson / Select a Test text shortcut -->
+          <button onclick="handleFooterSelectText()" class="footer-btn">
+            <span class="footer-icon-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </span>
+            <span id="footerLessonLabel">Select a Lesson</span>
+          </button>
+
+          <!-- Options / Settings -->
+          <button onclick="openSettingsModal()" class="footer-btn">
+            <span class="footer-icon-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </span>
+            <span id="footerOptionsLabel">Settings</span>
+          </button>
+        </div>
+
+        <!-- How to Use Button -->
+        <button onclick="openHelpModal()" class="footer-btn">
+          <span>How to use</span>
+          <span class="footer-icon-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="footer-maroon-bar">
+        <span>Hari Typing Guru • Wings IT Soft — Full A–Z, 1–0, Symbols &amp; Kruti Dev 010 Support</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS (User Name, Settings, Help, Session Result)        -->
+  <!-- ========================================================= -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <!-- User Name Modal -->
+    <div id="userModal" class="hidden bg-white rounded-lg shadow-xl max-w-sm w-full border-2 border-[#9E2B2B] overflow-hidden">
+      <div class="bg-[#9E2B2B] text-white px-4 py-2.5 font-bold text-sm flex justify-between items-center">
+        <span>Change Student / User Name</span>
+        <button onclick="closeModals()" class="text-white hover:text-gray-200 font-bold">✕</button>
+      </div>
+      <div class="p-4 flex flex-col gap-3">
+        <label class="text-xs font-bold text-gray-700">Enter Your Name:</label>
+        <input id="userNameInput" type="text" maxlength="24" class="border border-gray-300 rounded px-3 py-2 text-sm" placeholder="e.g. Hari Sharma" />
+        <div class="flex justify-end gap-2 mt-1">
+          <button onclick="closeModals()" class="px-3 py-1.5 rounded border border-gray-300 text-xs font-bold">Cancel</button>
+          <button onclick="saveUserName()" class="px-4 py-1.5 rounded bg-[#9E2B2B] text-white text-xs font-bold">Save User</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden bg-white rounded-lg shadow-xl max-w-md w-full border-2 border-[#9E2B2B] overflow-hidden">
+      <div class="bg-[#9E2B2B] text-white px-4 py-2.5 font-bold text-sm flex justify-between items-center">
+        <span>Tutor Settings &amp; Keyboard Layout</span>
+        <button onclick="closeModals()" class="text-white hover:text-gray-200 font-bold">✕</button>
+      </div>
+      <div class="p-4 flex flex-col gap-3 text-xs sm:text-sm">
+        <div class="flex items-center justify-between border-b pb-2">
+          <span class="font-bold text-gray-800">Practice / Test Time Limit:</span>
+          <select
+            id="modalDurationSelect"
+            onchange="setTestDuration(parseInt(this.value, 10))"
+            class="border border-gray-300 rounded px-2.5 py-1 text-xs font-bold text-gray-800 bg-white"
+          >
+            <option value="60">1 Minute</option>
+            <option value="120">2 Minutes</option>
+            <option value="180">3 Minutes</option>
+            <option value="300" selected>5 Minutes</option>
+            <option value="600">10 Minutes</option>
+            <option value="900">15 Minutes</option>
+            <option value="1200">20 Minutes</option>
+            <option value="1800">30 Minutes (Max)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between border-b pb-2">
+          <span class="font-bold text-gray-800">Show Visual On-Screen Keyboard &amp; Hands:</span>
+          <input id="toggleKbCheckbox" type="checkbox" checked onchange="toggleOnScreenKeyboard(this.checked)" class="w-4 h-4 accent-[#9E2B2B]" />
+        </div>
+        <div class="flex items-center justify-between border-b pb-2">
+          <span class="font-bold text-gray-800">Keystroke &amp; Error Sound Effects:</span>
+          <input id="toggleSoundCheckbox" type="checkbox" checked onchange="setSoundEnabled(this.checked)" class="w-4 h-4 accent-[#9E2B2B]" />
+        </div>
+        <div class="flex justify-end mt-1">
+          <button onclick="closeModals()" class="px-4 py-1.5 rounded bg-[#9E2B2B] text-white text-xs font-bold">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help / How to Use Modal -->
+    <div id="helpModal" class="hidden bg-white rounded-lg shadow-xl max-w-lg w-full border-2 border-[#9E2B2B] overflow-hidden">
+      <div class="bg-[#9E2B2B] text-white px-4 py-2.5 font-bold text-sm flex justify-between items-center">
+        <span>How to Use Hari Typing Guru</span>
+        <button onclick="closeModals()" class="text-white hover:text-gray-200 font-bold">✕</button>
+      </div>
+      <div class="p-4 text-xs sm:text-sm text-gray-700 space-y-2.5 leading-relaxed max-h-[75vh] overflow-y-auto">
+        <p><strong>1. Complete Curriculum (A–Z, 1–0 &amp; Symbols):</strong> Click <em>Learn to Type</em> to practice Home Row, Top Row, Bottom Row, Numbers 1–0, All Symbols, and Paragraphs step-by-step.</p>
+        <p><strong>2. English &amp; Hindi (Kruti Dev 010) Mode:</strong> Switch between <em>English</em> and <em>हिंदी (Kruti Dev 010)</em> anytime from the top header. In Hindi mode, standard English QWERTY keys automatically map to authentic Remington / Kruti Dev 010 Devanagari characters (e.g., <code>d → क</code>, <code>k → ा</code>, <code>f → ि</code>, <code>h → ी</code>, <code>s → े</code>, <code>l → स</code>, <code>j → र</code>).</p>
+        <p><strong>3. PC &amp; Mobile Friendly:</strong> On a computer, simply start typing on your physical keyboard. On a smartphone or tablet, tap the text area, the <em>Tap to Type</em> button, or tap keys directly on the on-screen keyboard.</p>
+        <p><strong>4. Speed Calculation:</strong> Gross WPM = (Total Keystrokes / 5) / Minutes. Net WPM deducts penalties for uncorrected errors, just like official typing exams.</p>
+        <div class="flex justify-end pt-2">
+          <button onclick="closeModals()" class="px-4 py-1.5 rounded bg-[#9E2B2B] text-white text-xs font-bold">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Result Summary Modal -->
+    <div id="resultModal" class="hidden bg-white rounded-lg shadow-xl max-w-md w-full border-2 border-[#9E2B2B] overflow-hidden">
+      <div class="bg-[#9E2B2B] text-white px-4 py-2.5 font-bold text-sm flex justify-between items-center">
+        <span>Typing Session Completed!</span>
+        <button onclick="closeModals()" class="text-white hover:text-gray-200 font-bold">✕</button>
+      </div>
+      <div class="p-5 flex flex-col gap-3 text-center">
+        <div class="text-base font-extrabold text-gray-900" id="resLessonTitle">Exercise Complete</div>
+        <div class="grid grid-cols-3 gap-2 bg-[#F4E2E2] border border-[#D5B8B8] p-3 rounded">
+          <div>
+            <div class="text-[11px] font-bold text-gray-600">NET SPEED</div>
+            <div id="resNetWpm" class="text-lg font-extrabold text-[#9E2B2B]">0 WPM</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-gray-600">GROSS SPEED</div>
+            <div id="resGrossWpm" class="text-lg font-extrabold text-gray-800">0 WPM</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-gray-600">ACCURACY</div>
+            <div id="resAccuracy" class="text-lg font-extrabold text-[#2E8B2E]">100%</div>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600">Your score has been saved to <strong>Know Improvement</strong>.</p>
+        <div class="flex justify-center gap-3 mt-1">
+          <button onclick="closeModals(); resetCurrentSession();" class="px-4 py-1.5 rounded bg-[#9E2B2B] text-white text-xs font-bold">Practice Again</button>
+          <button onclick="closeModals(); openProgressScreen();" class="px-4 py-1.5 rounded border border-gray-300 text-xs font-bold">View Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. KRUTI DEV 010 (REMINGTON GAIL) MAPPING ENGINE
+     * Maps physical QWERTY keystrokes to authentic Hindi Kruti Dev 010 output
+     *************************************************************************/
+    const KRUTI_DEV_MAP = {
+      // Lowercase Row 1 (Numbers & Symbols)
+      '`': '़', '1': '१', '2': '२', '3': '३', '4': '४', '5': '५',
+      '6': '६', '7': '७', '8': '८', '9': '९', '0': '०', '-': '-', '=': 'ृ',
+      // Uppercase Row 1 (Shift + Numbers/Symbols)
+      '~': 'द्य', '!': '!', '@': '/', '#': 'रु', '$': '+', '%': ':', '^': '‘',
+      '&': '-', '*': '’', '(': ';', ')': 'द्ध', '_': '.', '+': '्',
+      // QWERTY Row Lowercase
+      'q': 'ु', 'w': 'ू', 'e': 'म', 'r': 'त', 't': 'ज', 'y': 'ल',
+      'u': 'न', 'i': 'प', 'o': 'व', 'p': 'च', '[': 'ख्', ']': ',', '\\': '?',
+      // QWERTY Row Uppercase (Shift)
+      'Q': 'फ', 'W': 'ॅ', 'E': 'म्', 'R': 'त्', 'T': 'ज्', 'Y': 'ल्',
+      'U': 'न्', 'I': 'प्', 'O': 'व्', 'P': 'च्', '{': 'क्ष्', '}': 'द्व', '|': 'द्य',
+      // Home Row Lowercase
+      'a': 'ं', 's': 'े', 'd': 'क', 'f': 'ि', 'g': 'ह', 'h': 'ी',
+      'j': 'र', 'k': 'ा', 'l': 'स', ';': 'य', '\'': 'श्',
+      // Home Row Uppercase (Shift)
+      'A': '।', 'S': 'ै', 'D': 'क्', 'F': 'थ्', 'G': 'ळ', 'H': 'भ्',
+      'J': 'श्र', 'K': 'ज्ञ', 'L': 'स्', ':': 'रू', '"': 'ष्',
+      // Bottom Row Lowercase
+      'z': '्र', 'x': 'ग', 'c': 'ब', 'v': 'अ', 'b': 'इ', 'n': 'द',
+      'm': 'उ', ',': 'ए', '.': 'ण', '/': 'ध्',
+      // Bottom Row Uppercase (Shift)
+      'Z': 'र्', 'X': 'ग्', 'C': 'ब्', 'V': 'ट', 'B': 'ठ', 'N': 'छ',
+      'M': 'ड', '<': 'ढ', '>': 'झ', '?': 'घ्'
+    };
+
+    // Reverse lookup for visual keyboard hints (Hindi char -> QWERTY key)
+    const HINDI_TO_QWERTY_HINT = {};
+    Object.entries(KRUTI_DEV_MAP).forEach(([qwerty, hindi]) => {
+      if (!HINDI_TO_QWERTY_HINT[hindi]) {
+        HINDI_TO_QWERTY_HINT[hindi] = qwerty;
+      }
+    });
+
+    // Complete QWERTY Key-to-Finger Touch Typing Map (Left & Right Hand)
+    const KEY_FINGER_MAP = {
+      // Left Pinky
+      '`': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      '~': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      '1': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      '!': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      'q': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      'a': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      'z': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      'Tab': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      'CapsLock': { finger: 'L_PINKY', hand: 'left', label: 'Left Little (Pinky) Finger' },
+      // Left Ring
+      '2': { finger: 'L_RING', hand: 'left', label: 'Left Ring Finger' },
+      '@': { finger: 'L_RING', hand: 'left', label: 'Left Ring Finger' },
+      'w': { finger: 'L_RING', hand: 'left', label: 'Left Ring Finger' },
+      's': { finger: 'L_RING', hand: 'left', label: 'Left Ring Finger' },
+      'x': { finger: 'L_RING', hand: 'left', label: 'Left Ring Finger' },
+      // Left Middle
+      '3': { finger: 'L_MIDDLE', hand: 'left', label: 'Left Middle Finger' },
+      '#': { finger: 'L_MIDDLE', hand: 'left', label: 'Left Middle Finger' },
+      'e': { finger: 'L_MIDDLE', hand: 'left', label: 'Left Middle Finger' },
+      'd': { finger: 'L_MIDDLE', hand: 'left', label: 'Left Middle Finger' },
+      'c': { finger: 'L_MIDDLE', hand: 'left', label: 'Left Middle Finger' },
+      // Left Index
+      '4': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      '$': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      '5': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      '%': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      'r': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      't': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      'f': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      'g': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      'v': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      'b': { finger: 'L_INDEX', hand: 'left', label: 'Left Index Finger' },
+      // Spacebar (Thumbs)
+      ' ': { finger: 'R_THUMB', secondFinger: 'L_THUMB', hand: 'both', label: 'Thumb (Spacebar)' },
+      // Right Index
+      '6': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      '^': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      '7': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      '&': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      'y': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      'u': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      'h': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      'j': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      'n': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      'm': { finger: 'R_INDEX', hand: 'right', label: 'Right Index Finger' },
+      // Right Middle
+      '8': { finger: 'R_MIDDLE', hand: 'right', label: 'Right Middle Finger' },
+      '*': { finger: 'R_MIDDLE', hand: 'right', label: 'Right Middle Finger' },
+      'i': { finger: 'R_MIDDLE', hand: 'right', label: 'Right Middle Finger' },
+      'k': { finger: 'R_MIDDLE', hand: 'right', label: 'Right Middle Finger' },
+      ',': { finger: 'R_MIDDLE', hand: 'right', label: 'Right Middle Finger' },
+      '<': { finger: 'R_MIDDLE', hand: 'right', label: 'Right Middle Finger' },
+      // Right Ring
+      '9': { finger: 'R_RING', hand: 'right', label: 'Right Ring Finger' },
+      '(': { finger: 'R_RING', hand: 'right', label: 'Right Ring Finger' },
+      'o': { finger: 'R_RING', hand: 'right', label: 'Right Ring Finger' },
+      'l': { finger: 'R_RING', hand: 'right', label: 'Right Ring Finger' },
+      '.': { finger: 'R_RING', hand: 'right', label: 'Right Ring Finger' },
+      '>': { finger: 'R_RING', hand: 'right', label: 'Right Ring Finger' },
+      // Right Pinky
+      '0': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      ')': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '-': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '_': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '=': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '+': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      'p': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '[': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '{': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      ']': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '}': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '\\': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '|': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      ';': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      ':': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '\'': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '"': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '/': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      '?': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      'Backspace': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' },
+      'Enter': { finger: 'R_PINKY', hand: 'right', label: 'Right Little (Pinky) Finger' }
+    };
+
+    const SHIFTED_CHARS = new Set([
+      '~', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_', '+',
+      '{', '}', '|', ':', '"', '<', '>', '?',
+      'A','B','C','D','E','F','G','H','I','J','K','L','M',
+      'N','O','P','Q','R','S','T','U','V','W','X','Y','Z'
+    ]);
+
+    /*************************************************************************
+     * 2. COMPLETE CURRICULUM DATA (A-Z, 1-0, SYMBOLS & PARAGRAPHS)
+     *************************************************************************/
+    const CURRICULUM = {
+      en: [
+        {
+          id: 'en_home_row',
+          category: 'Learn',
+          shortTitle: 'Part one of home keys',
+          title: 'Lesson 1: Home Row Keys (a s d f j k l ;)',
+          desc: 'Place your left fingers on A S D F and right fingers on J K L ;. Master the base row first.',
+          text: 'asdf jkl; asdf jkl; fjdk slal fjdk slal dad sad lad ask all fall salad flask; alfalfa'
+        },
+        {
+          id: 'en_top_row',
+          category: 'Learn',
+          shortTitle: 'Top Row Keys',
+          title: 'Lesson 2: Top Row Keys (q w e r t y u i o p)',
+          desc: 'Reach upward cleanly from the home row to strike Q W E R T Y U I O P.',
+          text: 'qwer tyui op qwer tyui op quite write power type trip rope tree user port poet'
+        },
+        {
+          id: 'en_bottom_row',
+          category: 'Learn',
+          shortTitle: 'Bottom Row Keys',
+          title: 'Lesson 3: Bottom Row Keys (z x c v b n m , . /)',
+          desc: 'Curl your fingers downward to reach Z X C V B N M and punctuation keys.',
+          text: 'zxcv bnm, ./ zxcv bnm, ./ zebra cabin move zero calm ban man van zone, box. mix/'
+        },
+        {
+          id: 'en_az_capitals',
+          category: 'Learn',
+          shortTitle: 'Complete A-Z & Capitals',
+          title: 'Lesson 4: Complete Alphabet (a–z & A–Z Shift Practice)',
+          desc: 'Practice every letter from A to Z with proper opposite-hand Shift capitalization.',
+          text: 'The Quick Brown Fox Jumps Over The Lazy Dog. Pack My Box With Five Dozen Liquor Jugs!'
+        },
+        {
+          id: 'en_numbers',
+          category: 'Learn',
+          shortTitle: 'Numbers (1–0)',
+          title: 'Lesson 5: Number Row Mastery (1 2 3 4 5 6 7 8 9 0)',
+          desc: 'Build accuracy on the top number row from 1 through 0 without looking down.',
+          text: '12345 67890 10 20 30 40 50 60 70 80 90 100 1947 2026 9876543210 1122 3344 5566 7788 9900'
+        },
+        {
+          id: 'en_symbols',
+          category: 'Learn',
+          shortTitle: 'All Symbols (!@#$%^&*)',
+          title: 'Lesson 6: Complete Symbols (! @ # $ % ^ & * ( ) _ + - = { } [ ] : ; " \' < > ? ~)',
+          desc: 'Master every special character and symbol used in coding, accounting, and office work.',
+          text: '!@# $%^ &*( )_+ -= {} [] :; "\' <> ?~ user@email.com #101 $49.99 (100% + 50%) [A-Z] {0-9}'
+        },
+        {
+          id: 'en_para_1',
+          category: 'Test',
+          shortTitle: 'A Chance of a lifetime',
+          title: 'Paragraph Test 1: A Chance of a lifetime',
+          desc: 'Classic timed paragraph typing test to evaluate your real-world speed and accuracy.',
+          text: '"This is a chance of a lifetime," I declared to my friend Stacy as I locked the door of my office and left the restaurant I managed. "It\'s every twenty-seven-year-old woman\'s dream to live in New York City, and in a few months I\'ll know if I get the promotion I worked so hard to earn."'
+        },
+        {
+          id: 'en_para_2',
+          category: 'Test',
+          shortTitle: 'Modern Digital Productivity',
+          title: 'Paragraph Test 2: Modern Digital Productivity',
+          desc: 'Professional office paragraph covering letters, numbers, and punctuation.',
+          text: 'Touch typing is an essential skill in 2026 for students, programmers, and office professionals. When you type without looking at the keyboard, your mind stays focused on ideas rather than keys, boosting speed above 60 WPM with 98% accuracy!'
+        }
+      ],
+      hi: [
+        {
+          id: 'hi_home_row',
+          category: 'Learn',
+          shortTitle: 'होम रो अभ्यास (क र स)',
+          title: 'पाठ 1: होम रो अभ्यास (ं े क ि ह ी र ा स य श्)',
+          desc: 'बाएं हाथ की उंगलियां a s d f पर और दाएं हाथ की j k l ; पर रखें।',
+          text: 'क र स क र स कर सर कस रस कह सह रह करम सरम करम कहर सहर कार सार हार यार'
+        },
+        {
+          id: 'hi_top_row',
+          category: 'Learn',
+          shortTitle: 'टॉप रो अभ्यास (म त ज ल)',
+          title: 'पाठ 2: टॉप रो अभ्यास (ु ू म त ज ल न प व च)',
+          desc: 'होम रो से ऊपर वाली पंक्ति q w e r t y u i o p का अभ्यास करें।',
+          text: 'म त ज ल न प व च मन तन जन वन चल पल जल कल मत लत नत पत वत चत कमल चमन पवन नयन वचन'
+        },
+        {
+          id: 'hi_bottom',
+          category: 'Learn',
+          shortTitle: 'बॉटम रो अभ्यास',
+          title: 'पाठ 3: बॉटम रो अभ्यास (्र ग ब अ इ द उ ए ण ध्)',
+          desc: 'नीचे वाली पंक्ति z x c v b n m , . / के अक्षरों और मात्राओं का अभ्यास करें।',
+          text: 'ग ब अ इ द उ ए ण अब कब तब सब जब गम दम कम नम इस उस इन उन एक अनेक गण रण'
+        },
+        {
+          id: 'hi_numbers',
+          category: 'Learn',
+          shortTitle: 'हिंदी अंक (१–०)',
+          title: 'पाठ 4: हिंदी अंक अभ्यास (१ २ ३ ४ ५ ६ ७ ८ ९ ०)',
+          desc: 'Kruti Dev 010 में १ से ० तक के अंकों का सटीक अभ्यास करें।',
+          text: '१२३४५ ६७८९० १० २० ३० ४० ५० ६० ७० ८० ९० १०० २०२६ १९४७ १५ अगस्त २६ जनवरी १२३४५६७८९०'
+        },
+        {
+          id: 'hi_symbols',
+          category: 'Learn',
+          shortTitle: 'विशेष चिह्न (। , ? -)',
+          title: 'पाठ 5: विशेष चिह्न और विराम चिह्न (। , ? - : ; + !)',
+          desc: 'पूर्ण विराम (Shift+A = ।), अल्पविराम (]), प्रश्नवाचक (\\) और अन्य चिह्नों का अभ्यास।',
+          text: 'राम घर जाता है। वह कब आएगा? आज १० + २० = ३० हुए। भारत महान देश है! सत्य, अहिंसा और प्रेम ही जीवन है।'
+        },
+        {
+          id: 'hi_para_1',
+          category: 'Test',
+          shortTitle: 'परिश्रम और सफलता',
+          title: 'हिंदी अनुच्छेद 1: परिश्रम और सफलता (Kruti Dev 010)',
+          desc: 'सरकारी एवं निजी परीक्षाओं के लिए मानक हिंदी टाइपिंग अनुच्छेद।',
+          text: 'परिश्रम ही सफलता की कुंजी है। जो व्यक्ति निरंतर अभ्यास करता है वह कठिन से कठिन लक्ष्य को भी आसानी से प्राप्त कर लेता है। नियमित अभ्यास से गति और शुद्धता दोनों में वृद्धि होती है।'
+        },
+        {
+          id: 'hi_para_2',
+          category: 'Test',
+          shortTitle: 'भारत और डिजिटल प्रगति',
+          title: 'हिंदी अनुच्छेद 2: भारत और डिजिटल प्रगति (Kruti Dev 010)',
+          desc: 'आधुनिक कार्यालय और प्रशासनिक शब्दावली पर आधारित हिंदी गद्यांश।',
+          text: 'आधुनिक युग में सूचना तकनीक ने हमारे कार्य करने के तरीके को सरल बना दिया है। आज प्रत्येक कार्यालय में कंप्यूटर का उपयोग अनिवार्य हो गया है। स्वच्छ और तेज टाइपिंग करने वाला कर्मचारी सदैव सम्मान पाता है।'
+        }
+      ]
+    };
+
+    // Visual QWERTY Keyboard Layout Rows
+    const KEYBOARD_ROWS = [
+      [
+        { key: '`', shift: '~' }, { key: '1', shift: '!' }, { key: '2', shift: '@' }, { key: '3', shift: '#' },
+        { key: '4', shift: '$' }, { key: '5', shift: '%' }, { key: '6', shift: '^' }, { key: '7', shift: '&' },
+        { key: '8', shift: '*' }, { key: '9', shift: '(' }, { key: '0', shift: ')' }, { key: '-', shift: '_' },
+        { key: '=', shift: '+' }, { key: 'Backspace', label: 'Backspace', mod: true, width: 'flex-[2]' }
+      ],
+      [
+        { key: 'Tab', label: 'Tab', mod: true, width: 'flex-[1.5]' },
+        { key: 'q', shift: 'Q' }, { key: 'w', shift: 'W' }, { key: 'e', shift: 'E' }, { key: 'r', shift: 'R' },
+        { key: 't', shift: 'T' }, { key: 'y', shift: 'Y' }, { key: 'u', shift: 'U' }, { key: 'i', shift: 'I' },
+        { key: 'o', shift: 'O' }, { key: 'p', shift: 'P' }, { key: '[', shift: '{' }, { key: ']', shift: '}' },
+        { key: '\\', shift: '|' }
+      ],
+      [
+        { key: 'CapsLock', label: 'Caps Lock', mod: true, width: 'flex-[1.8]' },
+        { key: 'a', shift: 'A' }, { key: 's', shift: 'S' }, { key: 'd', shift: 'D' }, { key: 'f', shift: 'F' },
+        { key: 'g', shift: 'G' }, { key: 'h', shift: 'H' }, { key: 'j', shift: 'J' }, { key: 'k', shift: 'K' },
+        { key: 'l', shift: 'L' }, { key: ';', shift: ':' }, { key: '\'', shift: '"' },
+        { key: 'Enter', label: 'Enter', mod: true, width: 'flex-[1.8]' }
+      ],
+      [
+        { key: 'Shift', label: 'Shift', mod: true, width: 'flex-[2.2]' },
+        { key: 'z', shift: 'Z' }, { key: 'x', shift: 'X' }, { key: 'c', shift: 'C' }, { key: 'v', shift: 'V' },
+        { key: 'b', shift: 'B' }, { key: 'n', shift: 'N' }, { key: 'm', shift: 'M' }, { key: ',', shift: '<' },
+        { key: '.', shift: '>' }, { key: '/', shift: '?' },
+        { key: 'Shift', label: 'Shift', mod: true, width: 'flex-[2.2]' }
+      ],
+      [
+        { key: 'Control', label: 'Ctrl', mod: true, width: 'flex-[1.3]' },
+        { key: 'Alt', label: 'Alt', mod: true, width: 'flex-[1.3]' },
+        { key: ' ', label: 'Space', space: true },
+        { key: 'Alt', label: 'Alt', mod: true, width: 'flex-[1.3]' },
+        { key: 'Control', label: 'Ctrl', mod: true, width: 'flex-[1.3]' }
+      ]
+    ];
+
+    /*************************************************************************
+     * 3. APPLICATION STATE & STORAGE
+     *************************************************************************/
+    const state = {
+      userName: localStorage.getItem('htm_user') || 'Hari',
+      lang: 'en', // 'en' | 'hi'
+      currentView: 'home',
+      isFullScreen: false,
+      classicParagraphMode: false,
+      soundEnabled: true,
+      showKeyboard: true,
+      // Typing Session State
+      activeLesson: null,
+      targetChars: [], // Array of target characters
+      typedHistory: [], // Array of { char: string, correct: boolean }
+      grossHits: 0,
+      errorCount: 0,
+      isRunning: false,
+      startTime: null,
+      durationSec: 300,
+      remainingSec: 300,
+      timerInterval: null,
+      recentKeyTimestamps: [],
+      // Game State
+      gameRunning: false,
+      gameScore: 0,
+      gameLives: 5,
+      gameItems: [],
+      gameLoopId: null,
+      gameSpawnId: null,
+      // Progress Logs
+      logs: JSON.parse(localStorage.getItem('htm_logs') || '[]')
+    };
+
+    /*************************************************************************
+     * 4. WEB AUDIO API SOUND EFFECTS (Mechanical Key & Error Beep)
+     *************************************************************************/
+    let audioCtx = null;
+    function playKeySound(isError = false) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (isError) {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.14);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.045);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.045);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function toggleSound() {
+      setSoundEnabled(!state.soundEnabled);
+    }
+
+    function setSoundEnabled(enabled) {
+      state.soundEnabled = enabled;
+      document.getElementById('soundIconOn').classList.toggle('hidden', !enabled);
+      document.getElementById('soundIconOff').classList.toggle('hidden', enabled);
+      const cb = document.getElementById('toggleSoundCheckbox');
+      if (cb) cb.checked = enabled;
+    }
+
+    /*************************************************************************
+     * 5. NAVIGATION, SCREEN SIZE (FULL / CHOTA) & VIEW MANAGEMENT
+     *************************************************************************/
+    function toggleScreenSize() {
+      state.isFullScreen = !state.isFullScreen;
+      applyScreenSizeUI();
+
+      // Also attempt native browser fullscreen when entering Full Screen
+      try {
+        if (state.isFullScreen) {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } else {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+      } catch (e) {
+        // CSS 100vw x 100vh fallback handles iframe restrictions seamlessly
+      }
+    }
+
+    function applyScreenSizeUI() {
+      document.body.classList.toggle('is-fullscreen', state.isFullScreen);
+      document.body.classList.toggle('is-compact', !state.isFullScreen);
+
+      document.getElementById('iconExpandScreen').classList.toggle('hidden', state.isFullScreen);
+      document.getElementById('iconShrinkScreen').classList.toggle('hidden', !state.isFullScreen);
+      document.getElementById('screenModeLabel').textContent = state.isFullScreen
+        ? 'Chota Screen'
+        : 'Full Screen';
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && state.isFullScreen) {
+        state.isFullScreen = false;
+        applyScreenSizeUI();
+      }
+    });
+
+    function switchView(viewName) {
+      stopTimer();
+      stopTypingGame();
+      state.currentView = viewName;
+
+      const views = ['home', 'typing', 'game', 'progress', 'special'];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+
+      updateFooterBarForView(viewName);
+    }
+
+    function updateFooterBarForView(viewName) {
+      const backLabel = document.getElementById('footerBackLabel');
+      const lessonLabel = document.getElementById('footerLessonLabel');
+      const optionsLabel = document.getElementById('footerOptionsLabel');
+      const iconBack = document.getElementById('iconBackArrow');
+      const iconStop = document.getElementById('iconStopCross');
+
+      if (viewName === 'typing' && state.classicParagraphMode) {
+        // Exact Screen 3 Footer Labels: Stop | Select a Test text | Options
+        backLabel.textContent = 'Stop';
+        lessonLabel.textContent = 'Select a Test text';
+        optionsLabel.textContent = 'Options';
+        iconBack.classList.add('hidden');
+        iconStop.classList.remove('hidden');
+      } else {
+        backLabel.textContent = viewName === 'home' ? 'Home' : 'Back';
+        lessonLabel.textContent = 'Select a Lesson';
+        optionsLabel.textContent = 'Settings';
+        iconBack.classList.remove('hidden');
+        iconStop.classList.add('hidden');
+      }
+    }
+
+    function handleFooterPrimaryBack() {
+      if (state.currentView === 'typing' && state.classicParagraphMode) {
+        if (state.isRunning) {
+          finishTypingSession();
+        } else {
+          goHome();
+        }
+      } else {
+        goHome();
+      }
+    }
+
+    function handleFooterSelectText() {
+      if (state.currentView === 'typing') {
+        const sel = document.getElementById('lessonSelect');
+        if (sel) sel.focus();
+      } else {
+        openLearnScreen();
+      }
+    }
+
+    function goHome() {
+      state.classicParagraphMode = false;
+      switchView('home');
+      document.getElementById('subHeaderTitle').textContent = 'Welcome to Hari Typing Guru';
+    }
+
+    function openLearnScreen() {
+      state.classicParagraphMode = false;
+      switchView('typing');
+      applyClassicParagraphVisuals();
+      populateLessonDropdown('Learn');
+      const list = CURRICULUM[state.lang].filter(l => l.category === 'Learn');
+      loadLesson(list[0] || CURRICULUM[state.lang][0]);
+    }
+
+    function openTestScreen() {
+      // Opens in exact Screen 3 Classic Paragraph Test style (image_ba2aa7.png)
+      state.classicParagraphMode = true;
+      switchView('typing');
+      applyClassicParagraphVisuals();
+      populateLessonDropdown('Test');
+      const list = CURRICULUM[state.lang].filter(l => l.category === 'Test');
+      loadLesson(list[0] || CURRICULUM[state.lang][0]);
+    }
+
+    function toggleClassicParagraphLayout() {
+      state.classicParagraphMode = !state.classicParagraphMode;
+      applyClassicParagraphVisuals();
+      updateFooterBarForView(state.currentView);
+      if (state.activeLesson) {
+        document.getElementById('subHeaderTitle').textContent = state.classicParagraphMode
+          ? (state.activeLesson.shortTitle || state.activeLesson.title)
+          : state.activeLesson.title;
+      }
+    }
+
+    function applyClassicParagraphVisuals() {
+      const readerBox = document.getElementById('readerContainer');
+      const promptHeader = document.getElementById('lessonPromptHeader');
+      const kbWrapper = document.getElementById('keyboardWrapper');
+      const toggleBtn = document.getElementById('toggleClassicLayoutBtn');
+
+      if (state.classicParagraphMode) {
+        readerBox.classList.add('classic-test-reader');
+        promptHeader.classList.add('hidden');
+        kbWrapper.classList.add('hidden');
+        if (toggleBtn) toggleBtn.textContent = 'Show Keyboard View';
+      } else {
+        readerBox.classList.remove('classic-test-reader');
+        promptHeader.classList.remove('hidden');
+        if (state.showKeyboard) kbWrapper.classList.remove('hidden');
+        if (toggleBtn) toggleBtn.textContent = 'Classic Paragraph View';
+      }
+    }
+
+    function startQuickLesson(type) {
+      state.classicParagraphMode = false;
+      switchView('typing');
+      applyClassicParagraphVisuals();
+      populateLessonDropdown('All');
+      const list = CURRICULUM[state.lang];
+      let chosen = list.find(l => l.category === 'Learn') || list[0];
+      if (type === 'numbers') {
+        chosen = list.find(l => l.id.includes('numbers')) || chosen;
+      } else if (type === 'symbols') {
+        chosen = list.find(l => l.id.includes('symbols')) || chosen;
+      }
+      loadLesson(chosen);
+    }
+
+    function openGameScreen() {
+      switchView('game');
+      document.getElementById('subHeaderTitle').textContent = 'Play Typing Game — Bubble Arcade';
+    }
+
+    function openProgressScreen() {
+      switchView('progress');
+      document.getElementById('subHeaderTitle').textContent = 'Know Improvement — Speed & Accuracy Logs';
+      renderProgressReport();
+    }
+
+    function openSpecialPractice() {
+      switchView('special');
+      document.getElementById('subHeaderTitle').textContent = 'Special Practice — Custom Key & Text Builder';
+    }
+
+    /*************************************************************************
+     * 6. LANGUAGE SWITCHING (ENGLISH QWERTY <-> HINDI KRUTI DEV 010)
+     *************************************************************************/
+    function setLanguage(lang) {
+      state.lang = lang;
+      const isHi = lang === 'hi';
+
+      // Update Desktop Pills
+      document.getElementById('langBtnEn').className = isHi
+        ? 'px-2.5 py-1 rounded-full font-bold transition text-white hover:text-yellow-200'
+        : 'px-2.5 py-1 rounded-full font-bold transition bg-white text-[#9E2B2B]';
+      document.getElementById('langBtnHi').className = isHi
+        ? 'px-2.5 py-1 rounded-full font-bold transition bg-white text-[#9E2B2B]'
+        : 'px-2.5 py-1 rounded-full font-bold transition text-white hover:text-yellow-200';
+
+      // Update Mobile Pills
+      document.getElementById('mobLangEn').className = isHi
+        ? 'px-2 py-0.5 rounded font-bold bg-gray-200 text-gray-800'
+        : 'px-2 py-0.5 rounded font-bold bg-[#9E2B2B] text-white';
+      document.getElementById('mobLangHi').className = isHi
+        ? 'px-2 py-0.5 rounded font-bold bg-[#9E2B2B] text-white'
+        : 'px-2 py-0.5 rounded font-bold bg-gray-200 text-gray-800';
+
+      document.getElementById('activeLangBadge').textContent = isHi
+        ? 'Mode: हिंदी (Kruti Dev 010)'
+        : 'Mode: English (QWERTY)';
+
+      renderSimulatedKeyboard();
+
+      if (state.currentView === 'typing') {
+        populateLessonDropdown('All');
+        loadLesson(CURRICULUM[state.lang][0]);
+      }
+    }
+
+    /*************************************************************************
+     * 7. LESSON LOADING & TEXT RENDERING (Screen 2 & 3 Hybrid)
+     *************************************************************************/
+    function populateLessonDropdown(filterCategory = 'All') {
+      const select = document.getElementById('lessonSelect');
+      select.innerHTML = '';
+      const lessons = CURRICULUM[state.lang];
+      lessons.forEach(lesson => {
+        const opt = document.createElement('option');
+        opt.value = lesson.id;
+        opt.textContent = lesson.title;
+        select.appendChild(opt);
+      });
+    }
+
+    function onLessonChange(lessonId) {
+      const found = CURRICULUM[state.lang].find(l => l.id === lessonId);
+      if (found) loadLesson(found);
+    }
+
+    function loadLesson(lesson) {
+      state.activeLesson = lesson;
+      const select = document.getElementById('lessonSelect');
+      if (select) select.value = lesson.id;
+
+      document.getElementById('subHeaderTitle').textContent = state.classicParagraphMode
+        ? (lesson.shortTitle || lesson.title)
+        : lesson.title;
+      document.getElementById('exerciseHeading').textContent = lesson.title;
+      document.getElementById('exerciseDescription').textContent = lesson.desc;
+
+      const readerBox = document.getElementById('readerContainer');
+      readerBox.classList.toggle('hindi-font', state.lang === 'hi');
+
+      // Use Array.from so multi-codepoint Devanagari clusters split cleanly
+      state.targetChars = Array.from(lesson.text);
+      resetCurrentSession();
+    }
+
+    function setTestDuration(seconds) {
+      state.durationSec = seconds;
+      const topSel = document.getElementById('durationSelect');
+      const modalSel = document.getElementById('modalDurationSelect');
+      if (topSel) topSel.value = String(seconds);
+      if (modalSel) modalSel.value = String(seconds);
+      resetCurrentSession();
+    }
+
+    function resetCurrentSession() {
+      stopTimer();
+      state.typedHistory = [];
+      state.grossHits = 0;
+      state.errorCount = 0;
+      state.isRunning = false;
+      state.startTime = null;
+      state.remainingSec = state.durationSec;
+      state.recentKeyTimestamps = [];
+
+      document.getElementById('startPromptHint').textContent = 'Start typing any key or press ENTER to begin...';
+      updateTimerDisplay(state.remainingSec);
+      updateMetricsUI();
+      renderTextDisplay();
+      highlightTargetKeyOnKeyboard();
+    }
+
+    function renderTextDisplay() {
+      const container = document.getElementById('textDisplayArea');
+      const idx = state.typedHistory.length;
+
+      let html = '';
+      for (let i = 0; i < state.targetChars.length; i++) {
+        const ch = state.targetChars[i];
+        const safeCh = escapeHtml(ch);
+
+        if (i < idx) {
+          const entry = state.typedHistory[i];
+          if (entry.correct) {
+            html += `<span class="char-correct">${safeCh}</span>`;
+          } else {
+            if (ch === ' ') {
+              html += `<span class="char-space-error"> </span>`;
+            } else {
+              html += `<span class="char-error">${safeCh}</span>`;
+            }
+          }
+        } else if (i === idx) {
+          html += `<span id="activeCharSpan" class="char-current">${ch === ' ' ? '&nbsp;' : safeCh}</span>`;
+        } else {
+          html += `<span class="char-upcoming">${safeCh}</span>`;
+        }
+      }
+
+      container.innerHTML = html;
+
+      // Keep active character scrolled into view
+      const activeSpan = document.getElementById('activeCharSpan');
+      const box = document.getElementById('readerContainer');
+      if (activeSpan && box) {
+        const spanTop = activeSpan.offsetTop;
+        if (spanTop > box.scrollTop + box.clientHeight - 60) {
+          box.scrollTop = spanTop - 60;
+        } else if (spanTop < box.scrollTop) {
+          box.scrollTop = Math.max(0, spanTop - 20);
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /*************************************************************************
+     * 8. INTERACTIVE SIMULATED KEYBOARD (Screen 2)
+     *************************************************************************/
+    function renderSimulatedKeyboard() {
+      const kb = document.getElementById('simulatedKeyboard');
+      kb.innerHTML = '';
+
+      KEYBOARD_ROWS.forEach(row => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'kb-row';
+
+        row.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.key = item.key;
+          if (item.shift) btn.dataset.shift = item.shift;
+
+          let classes = 'kb-key';
+          if (item.mod) classes += ' modifier';
+          if (item.space) classes += ' space-key';
+          if (item.width) classes += ` ${item.width}`;
+          btn.className = classes;
+
+          if (item.mod || item.space) {
+            btn.textContent = item.label;
+          } else if (state.lang === 'hi') {
+            const hiNormal = KRUTI_DEV_MAP[item.key] || item.key;
+            const hiShift = KRUTI_DEV_MAP[item.shift] || item.shift;
+            btn.innerHTML = `
+              <span class="kb-hindi-hint font-bold">${hiShift} / ${hiNormal}</span>
+              <span class="text-[10px] text-gray-500">${item.key.toUpperCase()}</span>
+            `;
+          } else {
+            btn.innerHTML = `
+              <span class="text-[10px] text-gray-500 leading-none">${item.shift || ''}</span>
+              <span class="leading-none">${item.key.toUpperCase()}</span>
+            `;
+          }
+
+          // Allow tapping keys directly on touchscreens or clicking with mouse
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (item.key === 'Backspace') {
+              handleBackspace();
+            } else if (item.key === 'Enter') {
+              if (!state.isRunning) startSessionTimer();
+            } else if (!item.mod) {
+              // Determine if shift character is currently needed
+              const targetChar = state.targetChars[state.typedHistory.length] || '';
+              let charToSend = item.key;
+              if (state.lang === 'en' && item.shift === targetChar) {
+                charToSend = item.shift;
+              } else if (state.lang === 'hi') {
+                const hiShift = KRUTI_DEV_MAP[item.shift];
+                if (hiShift === targetChar) charToSend = item.shift;
+              }
+              processKeystroke(charToSend);
+            }
+          });
+
+          rowDiv.appendChild(btn);
+        });
+
+        kb.appendChild(rowDiv);
+      });
+
+      highlightTargetKeyOnKeyboard();
+    }
+
+    function highlightTargetKeyOnKeyboard() {
+      document.querySelectorAll('.kb-key.target-key').forEach(el => el.classList.remove('target-key'));
+      document.querySelectorAll('.fingertip-dot').forEach(el => {
+        el.classList.remove('active-finger', 'active-shift-finger');
+      });
+
+      const hintBadge = document.getElementById('fingerHintBadge');
+      if (state.currentView !== 'typing') return;
+      const targetChar = state.targetChars[state.typedHistory.length];
+      if (!targetChar) return;
+
+      let qwertyChar = targetChar;
+      if (state.lang === 'hi') {
+        qwertyChar = HINDI_TO_QWERTY_HINT[targetChar] || targetChar;
+      }
+
+      const needsShift = SHIFTED_CHARS.has(qwertyChar);
+      const lower = qwertyChar === ' ' ? ' ' : qwertyChar.toLowerCase();
+      const fingerInfo = KEY_FINGER_MAP[lower] || KEY_FINGER_MAP[qwertyChar];
+
+      // Highlight Left / Right Hand Fingertip Dot
+      if (fingerInfo) {
+        const primaryDot = document.getElementById(`finger-${fingerInfo.finger}`);
+        if (primaryDot) primaryDot.classList.add('active-finger');
+
+        if (fingerInfo.secondFinger) {
+          const secondDot = document.getElementById(`finger-${fingerInfo.secondFinger}`);
+          if (secondDot) secondDot.classList.add('active-finger');
+        }
+
+        // Highlight opposite hand's Pinky finger when Shift is required
+        let shiftText = '';
+        if (needsShift) {
+          const shiftFingerId = fingerInfo.hand === 'left' ? 'R_PINKY' : 'L_PINKY';
+          const shiftDot = document.getElementById(`finger-${shiftFingerId}`);
+          if (shiftDot) shiftDot.classList.add('active-shift-finger');
+          shiftText = fingerInfo.hand === 'left' ? 'Right Pinky (Shift) + ' : 'Left Pinky (Shift) + ';
+        }
+
+        if (hintBadge) {
+          const keyDisplay = qwertyChar === ' '
+            ? 'Spacebar'
+            : (state.lang === 'hi' ? `${targetChar} (Key: ${qwertyChar})` : targetChar);
+          hintBadge.textContent = `Finger Guide: ${shiftText}${fingerInfo.label} → [ ${keyDisplay} ]`;
+        }
+      }
+
+      if (qwertyChar === ' ') {
+        const spaceEl = document.querySelector('.kb-key.space-key');
+        if (spaceEl) spaceEl.classList.add('target-key');
+        return;
+      }
+
+      document.querySelectorAll('.kb-key').forEach(el => {
+        if (el.dataset.key === lower || el.dataset.shift === qwertyChar) {
+          el.classList.add('target-key');
+        }
+      });
+
+      // Also highlight Shift key on keyboard when capital/shifted symbol is needed
+      if (needsShift && fingerInfo) {
+        const shiftKeys = document.querySelectorAll('.kb-key.modifier');
+        shiftKeys.forEach(sk => {
+          if (sk.dataset.key === 'Shift') {
+            sk.classList.add('target-key');
+          }
+        });
+      }
+    }
+
+    function handleBackspace() {
+      if (state.typedHistory.length === 0) return;
+      state.typedHistory.pop();
+      playKeySound(false);
+      renderTextDisplay();
+      highlightTargetKeyOnKeyboard();
+      updateMetricsUI();
+    }
+
+    /*************************************************************************
+     * 9. KEYBOARD INPUT & KEYSTROKE PROCESSING ENGINE
+     *************************************************************************/
+    function processKeystroke(rawKey) {
+      if (state.currentView !== 'typing') return;
+      if (!state.activeLesson || state.typedHistory.length >= state.targetChars.length) return;
+
+      if (!state.isRunning) {
+        startSessionTimer();
+      }
+
+      const targetChar = state.targetChars[state.typedHistory.length];
+      let typedChar = rawKey;
+
+      // Convert QWERTY keystroke into Kruti Dev 010 character when Hindi mode is active
+      if (state.lang === 'hi' && rawKey !== ' ' && KRUTI_DEV_MAP[rawKey]) {
+        typedChar = KRUTI_DEV_MAP[rawKey];
+      }
+
+      const isCorrect = typedChar === targetChar;
+      state.typedHistory.push({ char: typedChar, correct: isCorrect });
+      state.grossHits++;
+
+      if (!isCorrect) {
+        state.errorCount++;
+        playKeySound(true);
+      } else {
+        playKeySound(false);
+      }
+
+      // Track recent keystrokes for instantaneous Current Speed
+      const now = Date.now();
+      state.recentKeyTimestamps.push(now);
+      if (state.recentKeyTimestamps.length > 15) {
+        state.recentKeyTimestamps.shift();
+      }
+
+      flashPressedKeyVisual(rawKey);
+      renderTextDisplay();
+      highlightTargetKeyOnKeyboard();
+      updateMetricsUI();
+
+      // Automatically extend text if timer is still running (for 15, 20, or 30-min sessions)
+      if (state.typedHistory.length >= state.targetChars.length) {
+        if (state.isRunning && state.remainingSec > 0 && state.activeLesson) {
+          const extraChars = Array.from(' ' + state.activeLesson.text);
+          state.targetChars = state.targetChars.concat(extraChars);
+          renderTextDisplay();
+          highlightTargetKeyOnKeyboard();
+        } else {
+          finishTypingSession();
+        }
+      }
+    }
+
+    function flashPressedKeyVisual(rawKey) {
+      const lower = rawKey === ' ' ? ' ' : rawKey.toLowerCase();
+      document.querySelectorAll('.kb-key').forEach(btn => {
+        if (btn.dataset.key === lower || btn.dataset.shift === rawKey) {
+          btn.classList.add('pressed-key');
+          setTimeout(() => btn.classList.remove('pressed-key'), 110);
+        }
+      });
+    }
+
+    function focusMobileKeyboard() {
+      const hiddenInput = document.getElementById('mobileHiddenInput');
+      if (hiddenInput) {
+        hiddenInput.value = '';
+        hiddenInput.focus();
+      }
+    }
+
+    // Physical Keyboard Listener (Desktop & External Mobile Keyboards)
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('modalBackdrop').classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && e.target.id !== 'mobileHiddenInput') {
+        return;
+      }
+
+      if (state.currentView === 'typing') {
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          handleBackspace();
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!state.isRunning) startSessionTimer();
+          return;
+        }
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          processKeystroke(e.key);
+        }
+      } else if (state.currentView === 'game' && state.gameRunning) {
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          processGameKeystroke(e.key);
+        }
+      }
+    });
+
+    // Mobile Soft Keyboard Input Listener
+    const mobileInputEl = document.getElementById('mobileHiddenInput');
+    if (mobileInputEl) {
+      mobileInputEl.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (!val) return;
+        const lastChar = Array.from(val).pop();
+        e.target.value = '';
+        if (state.currentView === 'typing') {
+          processKeystroke(lastChar);
+        } else if (state.currentView === 'game' && state.gameRunning) {
+          processGameKeystroke(lastChar);
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 10. TIMER, LIVE WPM METRICS & SESSION COMPLETION
+     *************************************************************************/
+    function startSessionTimer() {
+      if (state.isRunning) return;
+      state.isRunning = true;
+      state.startTime = Date.now();
+      const hint = document.getElementById('startPromptHint');
+      if (hint) hint.textContent = 'Session running... Keep typing!';
+
+      state.timerInterval = setInterval(() => {
+        state.remainingSec--;
+        updateTimerDisplay(state.remainingSec);
+        updateMetricsUI();
+
+        if (state.remainingSec <= 0) {
+          finishTypingSession();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      state.isRunning = false;
+    }
+
+    function updateTimerDisplay(sec) {
+      const safeSec = Math.max(0, sec);
+      const hrs = String(Math.floor(safeSec / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((safeSec % 3600) / 60)).padStart(2, '0');
+      const secs = String(safeSec % 60).padStart(2, '0');
+      const el = document.getElementById('digitalTimer');
+      if (el) el.textContent = `${hrs}:${mins}:${secs}`;
+    }
+
+    function calculateMetrics() {
+      const elapsedSec = state.startTime
+        ? Math.max(1, (Date.now() - state.startTime) / 1000)
+        : 0;
+      const elapsedMin = elapsedSec / 60;
+
+      const grossWpm = elapsedMin > 0 ? Math.round((state.grossHits / 5) / elapsedMin) : 0;
+      const netHits = Math.max(0, state.grossHits - state.errorCount * 5);
+      const netWpm = elapsedMin > 0 ? Math.round((netHits / 5) / elapsedMin) : 0;
+
+      let currentWpm = 0;
+      if (state.recentKeyTimestamps.length >= 2) {
+        const firstTs = state.recentKeyTimestamps[0];
+        const lastTs = state.recentKeyTimestamps[state.recentKeyTimestamps.length - 1];
+        const windowMin = Math.max(0.015, (lastTs - firstTs) / 60000);
+        currentWpm = Math.min(220, Math.round(((state.recentKeyTimestamps.length - 1) / 5) / windowMin));
+      }
+
+      const accuracy = state.grossHits > 0
+        ? Math.max(0, ((state.grossHits - state.errorCount) / state.grossHits) * 100)
+        : 0;
+
+      return { grossWpm, netWpm, currentWpm, accuracy };
+    }
+
+    function updateMetricsUI() {
+      const { grossWpm, netWpm, currentWpm, accuracy } = calculateMetrics();
+
+      document.getElementById('valNetSpeed').textContent = `${netWpm} WPM.`;
+      document.getElementById('valGrossSpeed').textContent = `${grossWpm} WPM.`;
+      document.getElementById('valCurrentSpeed').textContent = `${currentWpm} WPM.`;
+
+      document.getElementById('barNetSpeed').style.width = `${Math.min(100, netWpm)}%`;
+      document.getElementById('barGrossSpeed').style.width = `${Math.min(100, grossWpm)}%`;
+      document.getElementById('barCurrentSpeed').style.width = `${Math.min(100, currentWpm)}%`;
+
+      document.getElementById('valAccuracy').textContent = `${accuracy.toFixed(2)} %`;
+      document.getElementById('valGrossHits').textContent = `${state.grossHits}`;
+      document.getElementById('valErrorHits').textContent = `${state.errorCount * 5} (${state.errorCount} err * 5)`;
+    }
+
+    function finishTypingSession() {
+      stopTimer();
+      const { grossWpm, netWpm, accuracy } = calculateMetrics();
+      const accStr = accuracy.toFixed(1);
+      const lessonTitle = state.activeLesson ? state.activeLesson.title : 'Typing Practice';
+
+      // Save result to localStorage progress logs
+      const entry = {
+        date: new Date().toLocaleString(),
+        user: state.userName,
+        lesson: lessonTitle,
+        lang: state.lang === 'hi' ? 'Hindi (Kruti Dev 010)' : 'English',
+        netWpm,
+        grossWpm,
+        accuracy: accStr
+      };
+      state.logs.unshift(entry);
+      if (state.logs.length > 50) state.logs.pop();
+      localStorage.setItem('htm_logs', JSON.stringify(state.logs));
+
+      document.getElementById('resLessonTitle').textContent = lessonTitle;
+      document.getElementById('resNetWpm').textContent = `${netWpm} WPM`;
+      document.getElementById('resGrossWpm').textContent = `${grossWpm} WPM`;
+      document.getElementById('resAccuracy').textContent = `${accStr}%`;
+      openModal('resultModal');
+    }
+
+    function toggleOnScreenKeyboard(show) {
+      state.showKeyboard = show;
+      const kbWrapper = document.getElementById('keyboardWrapper');
+      if (kbWrapper && !state.classicParagraphMode) {
+        kbWrapper.classList.toggle('hidden', !show);
+      }
+    }
+
+    /*************************************************************************
+     * 11. TYPING BUBBLE ARCADE GAME ENGINE
+     *************************************************************************/
+    function startTypingGame() {
+      stopTypingGame();
+      state.gameRunning = true;
+      state.gameScore = 0;
+      state.gameLives = 5;
+      state.gameItems = [];
+
+      document.getElementById('gameScore').textContent = '0';
+      document.getElementById('gameLives').textContent = '5';
+      document.getElementById('gameBufferDisplay').textContent = '_';
+      document.getElementById('gameOverlayMsg').classList.add('hidden');
+      focusMobileKeyboard();
+
+      spawnGameBubble();
+      state.gameSpawnId = setInterval(spawnGameBubble, 1600);
+      state.gameLoopId = setInterval(updateGameLoop, 40);
+    }
+
+    function stopTypingGame() {
+      state.gameRunning = false;
+      if (state.gameSpawnId) clearInterval(state.gameSpawnId);
+      if (state.gameLoopId) clearInterval(state.gameLoopId);
+      state.gameSpawnId = null;
+      state.gameLoopId = null;
+      state.gameItems.forEach(item => item.el.remove());
+      state.gameItems = [];
+    }
+
+    function spawnGameBubble() {
+      if (!state.gameRunning) return;
+      const arena = document.getElementById('gameArena');
+      const enPool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+      const hiPool = ['क', 'र', 'स', 'म', 'त', 'ज', 'ल', 'न', 'प', 'व', 'च', 'ह', 'ग', 'ब', 'अ', 'द'];
+      const char = state.lang === 'hi'
+        ? hiPool[Math.floor(Math.random() * hiPool.length)]
+        : enPool[Math.floor(Math.random() * enPool.length)];
+
+      const el = document.createElement('div');
+      el.className = 'falling-bubble';
+      if (state.lang === 'hi') el.classList.add('hindi-font');
+      el.textContent = char;
+
+      const xPercent = 10 + Math.random() * 80;
+      el.style.left = `${xPercent}%`;
+      el.style.top = '-36px';
+      arena.appendChild(el);
+
+      state.gameItems.push({
+        char,
+        y: -36,
+        speed: 1.4 + Math.min(2.5, state.gameScore / 150),
+        el
+      });
+    }
+
+    function updateGameLoop() {
+      if (!state.gameRunning) return;
+      const arena = document.getElementById('gameArena');
+      const maxH = arena.clientHeight - 30;
+
+      for (let i = state.gameItems.length - 1; i >= 0; i--) {
+        const item = state.gameItems[i];
+        item.y += item.speed;
+        item.el.style.top = `${item.y}px`;
+
+        if (item.y >= maxH) {
+          item.el.remove();
+          state.gameItems.splice(i, 1);
+          state.gameLives--;
+          playKeySound(true);
+          document.getElementById('gameLives').textContent = state.gameLives;
+
+          if (state.gameLives <= 0) {
+            stopTypingGame();
+            const overlay = document.getElementById('gameOverlayMsg');
+            overlay.innerHTML = `
+              <div class="text-xl font-extrabold text-[#9E2B2B] mb-1">Game Over!</div>
+              <p class="text-sm font-bold text-gray-800 mb-3">Final Score: ${state.gameScore}</p>
+              <button onclick="startTypingGame()" class="px-5 py-2 rounded bg-[#9E2B2B] text-white font-bold text-sm shadow hover:bg-[#7E1F1F]">
+                Play Again
+              </button>
+            `;
+            overlay.classList.remove('hidden');
+            return;
+          }
+        }
+      }
+    }
+
+    function processGameKeystroke(rawKey) {
+      let typed = rawKey;
+      if (state.lang === 'hi' && KRUTI_DEV_MAP[rawKey]) {
+        typed = KRUTI_DEV_MAP[rawKey];
+      } else {
+        typed = rawKey.toUpperCase();
+      }
+
+      document.getElementById('gameBufferDisplay').textContent = typed;
+
+      const matchIdx = state.gameItems.findIndex(item => item.char.toUpperCase() === typed);
+      if (matchIdx !== -1) {
+        const matched = state.gameItems[matchIdx];
+        matched.el.remove();
+        state.gameItems.splice(matchIdx, 1);
+        state.gameScore += 10;
+        document.getElementById('gameScore').textContent = state.gameScore;
+        playKeySound(false);
+      } else {
+        playKeySound(true);
+      }
+    }
+
+    /*************************************************************************
+     * 12. PROGRESS REPORT & SPECIAL PRACTICE BUILDERS
+     *************************************************************************/
+    function renderProgressReport() {
+      const tbody = document.getElementById('progressTableBody');
+      tbody.innerHTML = '';
+
+      if (state.logs.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="p-6 text-center text-gray-500">
+              No typing tests completed yet. Complete a lesson or paragraph test to see your report here!
+            </td>
+          </tr>
+        `;
+        document.getElementById('statBestWpm').textContent = '0 WPM';
+        document.getElementById('statAvgWpm').textContent = '0 WPM';
+        document.getElementById('statAvgAcc').textContent = '0.0%';
+        document.getElementById('statTotalTests').textContent = '0';
+        return;
+      }
+
+      let bestWpm = 0;
+      let sumWpm = 0;
+      let sumAcc = 0;
+
+      state.logs.forEach(log => {
+        if (log.netWpm > bestWpm) bestWpm = log.netWpm;
+        sumWpm += Number(log.netWpm);
+        sumAcc += Number(log.accuracy);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-2.5 text-gray-600">${log.date}</td>
+          <td class="p-2.5 font-semibold">${escapeHtml(log.user)}</td>
+          <td class="p-2.5 font-semibold text-gray-800">${escapeHtml(log.lesson)}</td>
+          <td class="p-2.5 text-xs">${log.lang}</td>
+          <td class="p-2.5 font-extrabold text-[#9E2B2B]">${log.netWpm} WPM</td>
+          <td class="p-2.5">${log.grossWpm} WPM</td>
+          <td class="p-2.5 font-bold text-[#2E8B2E]">${log.accuracy}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('statBestWpm').textContent = `${bestWpm} WPM`;
+      document.getElementById('statAvgWpm').textContent = `${Math.round(sumWpm / state.logs.length)} WPM`;
+      document.getElementById('statAvgAcc').textContent = `${(sumAcc / state.logs.length).toFixed(1)}%`;
+      document.getElementById('statTotalTests').textContent = state.logs.length;
+    }
+
+    function clearProgressHistory() {
+      state.logs = [];
+      localStorage.removeItem('htm_logs');
+      renderProgressReport();
+    }
+
+    function launchCustomKeyDrill() {
+      const raw = document.getElementById('customKeysInput').value.trim();
+      const chars = raw ? raw.split(/\s+/).join('') : 'asdfjkl;1234!@#$';
+      let generated = [];
+      for (let i = 0; i < 24; i++) {
+        let word = '';
+        for (let j = 0; j < 4; j++) {
+          word += chars[Math.floor(Math.random() * chars.length)];
+        }
+        generated.push(word);
+      }
+
+      switchView('typing');
+      loadLesson({
+        id: 'custom_keys',
+        category: 'Learn',
+        title: 'Special Practice: Custom Key Drill',
+        desc: 'Generated custom exercise focusing on your selected keys.',
+        text: generated.join(' ')
+      });
+    }
+
+    function launchCustomParagraphDrill() {
+      const text = document.getElementById('customParagraphInput').value.trim();
+      if (!text) return;
+      switchView('typing');
+      loadLesson({
+        id: 'custom_para',
+        category: 'Test',
+        title: 'Special Practice: Custom Paragraph',
+        desc: 'Custom user-supplied paragraph typing practice.',
+        text
+      });
+    }
+
+    /*************************************************************************
+     * 13. MODALS & INITIALIZATION
+     *************************************************************************/
+    function openModal(modalId) {
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+      ['userModal', 'settingsModal', 'helpModal', 'resultModal'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== modalId);
+      });
+    }
+
+    function closeModals() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function openUserModal() {
+      document.getElementById('userNameInput').value = state.userName;
+      openModal('userModal');
+    }
+
+    function saveUserName() {
+      const val = document.getElementById('userNameInput').value.trim();
+      if (val) {
+        state.userName = val;
+        localStorage.setItem('htm_user', val);
+        document.getElementById('displayUserName').textContent = val;
+      }
+      closeModals();
+    }
+
+    function openSettingsModal() {
+      openModal('settingsModal');
+    }
+
+    function openHelpModal() {
+      openModal('helpModal');
+    }
+
+    // Initialize Application on Load
+    window.onload = function () {
+      document.getElementById('displayUserName').textContent = state.userName;
+      applyScreenSizeUI();
+      renderSimulatedKeyboard();
+    };
+  </script>
+</body>
+</html>
