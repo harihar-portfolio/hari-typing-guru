@@ -1,1 +1,15 @@
-{"name":"Hari Typing Guru - Hindi Kruti Dev & English Typing Tutor","short_name":"Hari Typing Guru","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#A52A2A","description":"Learn touch typing in English (QWERTY) and Hindi (Kruti Dev 010): lessons A-Z, numbers, symbols, timed paragraph tests, typing game and progress reports.","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+  "name": "Hari Typing Guru - English, Kruti Dev 010, Mangal (Remington GAIL) & Inscript Typing Tutor",
+  "short_name": "Hari Typing Guru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1E1B4B",
+  "theme_color": "#312E81",
+  "description": "Learn touch typing in English and Hindi (Kruti Dev 010, Mangal Remington GAIL, Inscript): lessons, paragraph tests, 13 government exam presets, Alt codes, printable key charts, DEO numeric practice, certificates. Works offline. Powered by Learn PC With Hari.",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

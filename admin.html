@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Hari Typing Guru</title>
+  <link rel="icon" href="icon-192.png" />
+  <style>
+    body { margin: 0; background: #F5F7FF; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1E1B4B; }
+    .top { background: #312E81; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .top b { font-size: 16px; }
+    .top button, .card button { border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 800; cursor: pointer; }
+    .top button { background: rgba(255,255,255,.15); color: #fff; }
+    main { padding: 16px; }
+    .card { max-width: 420px; margin: 50px auto; background: #fff; border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+    .card button { background: #3730A3; color: #fff; font-size: 15px; width: 100%; padding: 12px; }
+    .err { color: #BE123C; font-weight: 700; margin-top: 10px; }
+    footer { text-align: center; font-size: 12px; color: #6B7280; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div class="top"><b>⌨️ Hari Typing Guru — Admin</b><span><span id="who"></span> <button id="out" hidden>Logout</button></span></div>
+  <main id="main"><div class="card"><p>Load ho raha hai…</p></div></main>
+  <footer>© 2026 Harihar Singh. All rights reserved.</footer>
+  <script src="lib/gate-core.js"></script>
+  <script type="module">
+    import { fb } from './lib/fb.js';
+    import { mountAdmin } from './lib/admin-ui.js';
+    const main = document.getElementById('main'), who = document.getElementById('who'), out = document.getElementById('out');
+    out.onclick = () => fb.signOut();
+    function loginCard(msg) {
+      main.innerHTML = `<div class="card"><h2>Admin login</h2><p>Admin ke liye harisinghstudy@gmail.com se login karein</p>
+        <button id="in">Google se Login</button><div class="err" id="err">${msg || ''}</div></div>`;
+      document.getElementById('in').onclick = async () => {
+        try { await fb.signIn(); } catch (e) { document.getElementById('err').textContent = 'Login nahi hua: ' + (e.code || e.message); }
+      };
+    }
+    fb.onUser(u => {
+      who.textContent = u ? u.email : ''; out.hidden = !u;
+      if (!u) return loginCard();
+      if (!(u.emailVerified && window.GateCore.isAdminEmail(u.email))) {
+        main.innerHTML = `<div class="card"><h2>Access nahi hai</h2><p>Admin ke liye harisinghstudy@gmail.com se login karein</p><button id="sw">Dusre account se login</button></div>`;
+        document.getElementById('sw').onclick = async () => { await fb.signOut(); };
+        return;
+      }
+      main.innerHTML = '<div id="adm"></div>';
+      mountAdmin(document.getElementById('adm'), fb);
+    });
+  </script>
+</body>
+</html>
