@@ -1,7 +1,7 @@
 // Hari Typing Guru v4 service worker — precaches the app shell (incl. the locally bundled Firebase SDK)
 // so it works offline. It NEVER touches cross-origin requests (Google sign-in, Firestore, gstatic),
 // so online auth/database calls always go straight to the network.
-const C = 'htg-v4';
+const C = 'htg-v4c';
 const ASSETS = [
   './', './index.html', './admin.html', './manifest.json', './icon-192.png', './icon-512.png',
   './lib/fb.js', './lib/firebase-app.js', './lib/firebase-auth.js', './lib/firebase-firestore.js',

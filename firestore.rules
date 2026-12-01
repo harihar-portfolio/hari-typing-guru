@@ -1,0 +1,117 @@
+rules_version = '2';
+// Hari Typing Guru v4 — Firestore security rules (project: hari-typing-guru).
+// Paste into Firebase console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admin = a VERIFIED email (Google sign-in; email/password accounts are unverified, so never admin) from this list. Admin can read/write everything.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['harisinghstudy@gmail.com', 'hariug4@gmail.com'];
+    }
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // ---------- users/{uid} ----------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // First sign-in: unpaid, exactly one device, trialStart = server time NOW.
+      // ONE FREE TRIAL PER DEVICE (trialDevices/{deviceId}):
+      //  (a) normal trial: this same write must also CREATE trialDevices/{devices[0]} owned by this uid
+      //      (the device was never used for a trial before);
+      //  (b) device already used for a trial (its trialDevices doc already exists): the user doc may
+      //      only be created with trialUsed == true, i.e. the trial starts as already expired.
+      allow create: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.keys().hasAll(['email', 'name', 'trialStart', 'paid', 'devices'])
+        && request.resource.data.paid == false
+        && request.resource.data.trialStart == request.time
+        && (!('lastSeen' in request.resource.data) || request.resource.data.lastSeen == request.time)
+        && request.resource.data.devices is list
+        && request.resource.data.devices.size() == 1
+        && request.resource.data.devices[0] is string
+        && request.resource.data.devices[0].size() > 0
+        && request.resource.data.devices[0].size() <= 64
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && (
+          ( // (a) fresh device: claim it in the same batch
+            request.resource.data.keys().hasOnly(['email', 'name', 'trialStart', 'lastSeen', 'paid', 'devices'])
+            && !exists(/databases/$(database)/documents/trialDevices/$(request.resource.data.devices[0]))
+            && existsAfter(/databases/$(database)/documents/trialDevices/$(request.resource.data.devices[0]))
+            && getAfter(/databases/$(database)/documents/trialDevices/$(request.resource.data.devices[0])).data.uid == uid
+          ) || ( // (b) device already used: no trial
+            request.resource.data.keys().hasOnly(['email', 'name', 'trialStart', 'lastSeen', 'paid', 'devices', 'trialUsed'])
+            && request.resource.data.trialUsed == true
+            && exists(/databases/$(database)/documents/trialDevices/$(request.resource.data.devices[0]))
+          )
+        )
+      );
+
+      // Owner may only add devices (max 3, never remove) and stamp lastSeen with server time.
+      // paid, paidAt, trialStart, trialUsed, email, name are immutable for the owner.
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['devices', 'lastSeen'])
+        && request.resource.data.lastSeen == request.time
+        && request.resource.data.devices is list
+        && request.resource.data.devices.size() <= 3
+        && request.resource.data.devices.size() <= resource.data.devices.size() + 1
+        && request.resource.data.devices.hasAll(resource.data.devices)
+      );
+
+      allow delete: if isAdmin();   // students can never delete (no trial restart)
+    }
+
+    // ---------- payments/{uid} ----------
+    match /payments/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // Student creates ONE payment request (an existing doc makes setDoc an update, which is denied).
+      allow create: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.keys().hasAll(['uid', 'email', 'name', 'utr', 'amount', 'status', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'utr', 'amount', 'status', 'createdAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.amount == 99
+        && request.resource.data.utr is string
+        && request.resource.data.utr.matches('^[0-9]{12}$')
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+      );
+
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- trialDevices/{deviceId} = {uid, createdAt} ----------
+    // One free trial per device. A student can only create it together with their own NEW user doc
+    // (same batch), for the device listed in that doc. Never update/delete (admin only).
+    match /trialDevices/{deviceId} {
+      allow get: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if isAdmin() || (
+        request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && deviceId.size() <= 64
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.devices[0] == deviceId
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- everything else: admin only ----------
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
