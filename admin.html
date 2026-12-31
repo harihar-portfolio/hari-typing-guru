@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -38,7 +38,7 @@
 </head>
 <body>
   <div class="top"><b>⌨️ Hari Typing Guru — Admin</b><span><span id="who"></span> <button id="out" hidden>Logout</button></span></div>
-  <main id="main"><div class="card"><p>Load ho raha hai…</p></div></main>
+  <main id="main"><div class="card"><p>Loading…</p></div></main>
   <footer>© 2026 Harihar Singh. All rights reserved.</footer>
   <script src="lib/gate-core.js"></script>
   <script type="module">
@@ -47,18 +47,18 @@
     const main = document.getElementById('main'), who = document.getElementById('who'), out = document.getElementById('out');
     out.onclick = () => fb.signOut();
     function loginCard(msg) {
-      main.innerHTML = `<div class="card"><h2>Admin login</h2><p>Admin ke liye harisinghstudy@gmail.com se login karein</p>
-        <p style="font-size:12px;color:#6B7280">Admin login sirf Google se hota hai (email/password wale account admin nahi bante).</p>
-        <button id="in">Google se Login</button><div class="err" id="err">${msg || ''}</div></div>`;
+      main.innerHTML = `<div class="card"><h2>Admin login</h2><p>For admin, log in with harisinghstudy@gmail.com</p>
+        <p style="font-size:12px;color:#6B7280">Admin login works only with Google (email/password accounts never become admin).</p>
+        <button id="in">Log in with Google</button><div class="err" id="err">${msg || ''}</div></div>`;
       document.getElementById('in').onclick = async () => {
-        try { await fb.signIn(); } catch (e) { document.getElementById('err').textContent = 'Login nahi hua: ' + (e.code || e.message); }
+        try { await fb.signIn(); } catch (e) { document.getElementById('err').textContent = 'Could not log in: ' + (e.code || e.message); }
       };
     }
     fb.onUser(u => {
       who.textContent = u ? u.email : ''; out.hidden = !u;
       if (!u) return loginCard();
       if (!(u.emailVerified && window.GateCore.isAdminEmail(u.email))) {
-        main.innerHTML = `<div class="card"><h2>Access nahi hai</h2><p>Admin ke liye harisinghstudy@gmail.com se login karein</p><button id="sw">Dusre account se login</button></div>`;
+        main.innerHTML = `<div class="card"><h2>No access</h2><p>For admin, log in with harisinghstudy@gmail.com</p><button id="sw">Log in with another account</button></div>`;
         document.getElementById('sw').onclick = async () => { await fb.signOut(); };
         return;
       }

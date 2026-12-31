@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hari-typing-guru/admin.html
+
+Sitemap: https://harihar-portfolio.github.io/hari-typing-guru/sitemap.xml
